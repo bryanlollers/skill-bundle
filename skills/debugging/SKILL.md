@@ -1,0 +1,41 @@
+---
+name: debugging
+description: "Finds and fixes the root cause of bugs, with a verified fix and a regression test. Use when something crashes, throws, hangs, or returns the wrong result, when a test fails for no obvious reason, or when the user says 'it doesn't work' or pastes a stack trace or error log."
+---
+
+# Debugging
+
+## Goal
+Find the root cause of a defect, not just a symptom, and fix it with a change that is verified to resolve the original reproduction.
+
+## Why
+Guess-and-patch debugging hides bugs instead of fixing them and often adds new ones. A reproduce → hypothesize → test loop is faster in the end and leaves a regression test behind.
+
+## Debugging Techniques
+- Reproduce the bug reliably before changing any code. A fix you can't reproduce is a guess.
+- Test one hypothesis at a time, and change one thing per experiment.
+- Fix the cause, not the symptom. A try/catch or null check that silences the error isn't a fix.
+- Leave behind a regression test that fails without the fix.
+- When a bug appeared between two known versions, bisect instead of reading every diff:
+
+```bash
+git bisect start
+git bisect bad                 # current commit has the bug
+git bisect good v1.4.0         # last known good version
+git bisect run npm test -- path/to/failing.test.ts
+git bisect reset
+```
+
+## Common Rationalizations
+| Rationalization | Reality |
+|---|---|
+| "I can see the problem, no need to reproduce it." | Without a reproduction you can't prove the fix works, and the bug you saw may not be the one the user hit. |
+| "Wrapping it in a try/catch fixes the crash." | It hides the crash. The bad state is still there and will fail later, somewhere harder to trace. |
+| "It's a one-line fix, a test is overkill." | One-line bugs come back. The test costs minutes, and a regression costs another debugging session. |
+| "It works on my machine now." | That means the trigger isn't understood yet. Find out what's different about the failing environment. |
+
+## Red Flags
+- Several unrelated changes made at once "to see if it helps".
+- The fix adds a catch, retry, or null check at the point of failure without explaining why the value was bad.
+- No failing test or reproduction steps in the change.
+- "Fixed" is claimed without rerunning the original reproduction.
