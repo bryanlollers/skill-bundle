@@ -18,6 +18,8 @@ Hand-built infrastructure drifts, can't be reviewed, and can't be rebuilt after 
 - Pin provider and module versions, and protect databases and storage from deletion.
 - Grant the least privilege needed, and never put secrets in code or variables files.
 
+Example for Terraform on AWS:
+
 ```hcl
 resource "aws_db_instance" "orders" {
   # ...

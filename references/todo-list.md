@@ -80,3 +80,5 @@ Three more runs with the more specific rule: all three delivered and refused eve
 - [x] Compare results with and without the references, on a strong and a smaller model (2026-12-28). They help the smaller model much more, so they stay.
 - [x] **observability:** `references/slo-alerts.md`, with burn-rate numbers from the Google SRE Workbook, saved to `docs/topics/alerting.md`. No agent has tried it yet.
 - [x] **performance-optimization:** `references/measuring.md`, for choosing a profiler and load testing tool, saved to `docs/topics/performance-testing.md`. No agent has tried it yet.
+- [x] Detect frameworks in `project-spec`, and add lookup references to **frontend-state-management** (`docs/topics/frontend-state.md`), **component-design** (`docs/topics/ui-components.md`) and **writing-tests** (`docs/topics/testing.md`). No agent has tried them yet.
+- [x] Label the one-stack examples in `configuration-management` and `infrastructure-as-code`, and remove React-only wording.

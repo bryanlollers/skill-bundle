@@ -17,6 +17,9 @@ Approved by the user: <YYYY-MM-DD>
 | Part | Technology | Version defined in |
 |---|---|---|
 | Runtime | <name> | <path, such as a version file or manifest> |
+| UI framework | <name, and any state or component library> | <path> |
+| Backend framework | <name> | <path> |
+| Test tools | <runner, and any browser testing tool> | <path> |
 | Database | <name and hosting provider> | <path, or "Not in the repo: <version>, confirmed by the user on <YYYY-MM-DD>"> |
 | CI platform | <name, plan, and whether the repo is public or private> | <path, or "Hosted, no version"> |
 
@@ -27,6 +30,8 @@ Approved by the user: <YYYY-MM-DD>
 - [Database migrations](topics/database-migrations.md)
 ```
 
+- **Find frameworks in the project's direct dependencies and config files,** and confirm that the code uses them. A lockfile also lists packages that only other packages need. If there are several, as in a monorepo, list each with the folder that uses it.
+- **Leave out rows that don't apply,** and add ones the project needs. Write "none" when that's useful to know, such as a server with no web framework.
 - **Point to versions, don't copy them.** A copied number goes out of date at the next upgrade. The exception is a version that isn't defined anywhere in the repo.
 - **Ask about production.** The version in a local compose file or CI job may not be the one production runs.
 - **Record the plan or tier of hosted services.** It can't be read from the repo, and it decides which features exist, such as deploy approvals.

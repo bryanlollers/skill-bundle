@@ -12,10 +12,11 @@ Build components that do one job, expose a small and predictable API, compose wi
 Components are reused everywhere, so a confusing API or a missing state is a bug multiplied across the app. Well-designed components speed up every future screen, while poorly designed ones get forked and drift apart.
 
 ## Component Design Patterns
+- Before adding or changing a shared component, read [references/framework-components.md](references/framework-components.md), and check the details against the project's saved notes in `docs/topics/`, or the official docs for its framework.
 - Design for every state up front: loading, empty, error, partial data, disabled, and long or missing text.
-- Keep the props API small. Prefer composition (children or slots) over a growing list of boolean flags.
+- Keep the props API small. Prefer composition (nested content or slots) over a growing list of boolean flags.
 - Let the parent own data and side effects. A presentational component that only takes props is easy to test, reuse and preview.
-- Forward standard attributes (`className`, `id`, `aria-*`, refs) so consumers can style and label the component without forking it.
+- Pass standard attributes (classes, `id`, `aria-*`) through to the element, and give parents a way to reach it, so consumers can style and label the component without forking it.
 
 ## Red Flags
 - Props like `isPrimary`, `isLarge`, `isCompact`, `hideIcon` piling up on one component.

@@ -17,6 +17,8 @@ Config scattered across code and files causes "works on my machine" bugs, and a 
 - Give every flag an owner and a removal date, and delete it once it's fully rolled out.
 - Make defaults safe: a missing flag should mean the old, tested behavior.
 
+Example for Python with Pydantic:
+
 ```python
 class Settings(BaseSettings):
     database_url: PostgresDsn
