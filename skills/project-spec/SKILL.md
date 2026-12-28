@@ -13,7 +13,7 @@ Stack details looked up in one session are lost in the next, so the same searche
 
 ## Project Spec Techniques
 - Before creating or updating either kind of file, read [references/file-formats.md](references/file-formats.md) for the templates and the rules on when a saved fact is out of date.
-- Draft the spec from the repo, ask the user only about what the repo can't answer, and get approval before saving it. Later changes to the spec, and any rule that is a team choice, also need approval. Facts sourced from official docs don't.
+- Draft the spec from the repo, ask the user only about what the repo can't answer, and get approval before saving it. If the user can't answer yet, put the full draft in your final message and don't create the file, not even marked as a draft. Later changes to the spec, and any rule that is a team choice, also need approval. Facts sourced from official docs don't.
 - Create a topic file only when a task first needs it. Save only what the official docs confirm, with a link, and list the rest as not confirmed.
 - If the spec and the project's actual config disagree, tell the user and ask which is right. Never silently pick one.
 - Never save secrets, internal hostnames or customer data. These files are committed with the code.

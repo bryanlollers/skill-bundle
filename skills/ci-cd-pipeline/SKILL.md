@@ -12,7 +12,7 @@ Automate build, test, and deploy so every change is checked and can ship safely 
 Manual builds and deploys are slow and error-prone. A reliable pipeline gives fast feedback, enforces quality gates, and makes releases routine instead of risky.
 
 ## Pipeline Techniques
-- Before writing or reviewing a pipeline, read [references/deploy-and-security.md](references/deploy-and-security.md), then check the syntax and defaults against the project's saved notes in `docs/topics/`, or the official docs for its CI platform.
+- Before writing or reviewing a pipeline, read [references/deploy-and-security.md](references/deploy-and-security.md), and complete its lookup step: every detail the task needs gets a line in `docs/topics/deployment.md` before you write the pipeline.
 - Build the artifact once and promote the same artifact through every environment. Rebuilding per environment means production runs something that was never tested.
 - Pin tool and action versions, and cache dependencies by lockfile hash, so builds are fast and identical on every run.
 - Treat a flaky test as a failed build: fix it or quarantine it with a ticket. Retrying until green hides real bugs.
@@ -42,6 +42,7 @@ jobs:
 | "Rollback is rare, we don't need to automate it." | Rollback is needed during an outage, the worst time to work out the steps by hand. |
 
 ## Red Flags
+- A pipeline was written while a platform detail it needs had no line in the topic file.
 - A deploy job that rebuilds from source instead of using the tested artifact.
 - Automatic retries on test steps, or tests marked as allowed to fail.
 - Unpinned versions such as `@main` or `latest` for actions, images or tools.

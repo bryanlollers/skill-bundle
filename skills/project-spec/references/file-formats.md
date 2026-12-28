@@ -60,7 +60,7 @@ Last checked: <YYYY-MM-DD>
 ```
 
 - **Link to the page that confirms the rule,** in the docs for the project's version when they're versioned.
-- **Write the rule in your own words,** with any condition the docs attach to it.
+- **Write the rule in your own words,** with the exact conditions the docs attach to it. Your own design choices aren't confirmed rules, so leave them out.
 - **Change the date only after opening the sources again.** Reading the file isn't checking it. "Applies to" and "Last checked" describe the rules under "Confirmed".
 
 ## When a topic file is out of date

@@ -12,7 +12,7 @@ Create a schema that keeps data correct, supports the application's queries effi
 Schema mistakes spread to every layer and are painful to fix once there's production data. Good constraints and indexes prevent corrupt data and slow queries.
 
 ## Safe Migration Patterns
-- Before writing or reviewing a migration, read [references/migrations.md](references/migrations.md), then check each change against the project's saved notes in `docs/topics/`, or the official docs for its database and version. A change that's instant in one can block writes in another.
+- Before writing or reviewing a migration, read [references/migrations.md](references/migrations.md), and complete its lookup step: every detail the task needs gets a line in `docs/topics/database-migrations.md` before you write the migration. A change that's instant in one can block writes in another.
 - Make schema changes backward compatible: expand, migrate the data, then contract. Old and new code must both run during a deploy.
 - Never edit a migration that has already run in any shared environment. Add a new one.
 - Check new indexes with EXPLAIN, and test migrations on production-sized data. Locks on large tables cause outages.
@@ -43,6 +43,7 @@ CREATE INDEX CONCURRENTLY idx_orders_created_at ON orders (created_at);
 | "We'll add the constraints later." | Bad data gets in immediately, and cleaning it up later is far harder than preventing it. |
 
 ## Red Flags
+- A migration was written while a database detail it needs had no line in the topic file.
 - `ALTER TABLE ... RENAME` or `DROP COLUMN` in the same deploy as the code change.
 - An index created without `CONCURRENTLY` (or your database's equivalent) on a large table.
 - An edit to a migration file that has already been applied.

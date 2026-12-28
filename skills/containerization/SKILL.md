@@ -30,11 +30,12 @@ USER node
 CMD ["node", "dist/server.js"]
 ```
 
-- Before writing or reviewing an image build, read [references/image-builds.md](references/image-builds.md), then check the details against the project's saved notes in `docs/topics/`, or the official docs for its language and base image.
+- Before writing or reviewing an image build, read [references/image-builds.md](references/image-builds.md), and complete its lookup step: every detail the task needs gets a line in `docs/topics/container-images.md` before you write the build.
 - Copy dependency manifests before the source code so the dependency layer stays cached.
 - Pin base image versions, and add a `.dockerignore` that excludes `.git`, `node_modules` and `.env`.
 
 ## Red Flags
+- An image build was written while a language or base image detail it needs had no line in the topic file.
 - No `USER` instruction, so the container runs as root.
 - Build tools or dev dependencies in the final image.
 - `COPY . .` before installing dependencies.

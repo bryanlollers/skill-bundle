@@ -6,7 +6,17 @@ Rules that hold on any CI platform, and what to look up for the one in use. Synt
 
 If the project has `docs/project-spec.md`, read it for the stack and where versions are defined. If it disagrees with the project's actual config, tell the user instead of picking one. If there's no spec, find the stack from the repo and ask about what it doesn't show.
 
-Then read `docs/topics/deployment.md` if it exists. Use its answers for the points below if it matches the platform, and the installed version if it's self-hosted. A hosted platform has no version, so recheck answers more than 90 days old. A current file is enough for writing or reviewing a pipeline, so don't recheck its confirmed rules. Open their sources again only before running a production deploy or changing live permissions or secrets, or when a rule is unclear or doesn't fit what you see. For anything missing or out of date, search the official documentation:
+Then read `docs/topics/deployment.md` if it exists. Use its answers for the points below if it matches the platform, and the installed version if it's self-hosted. A hosted platform has no version, so recheck answers more than 90 days old. A current file is enough for writing or reviewing a pipeline, so don't recheck its confirmed rules. Open their sources again only before running a production deploy or changing live permissions or secrets, or when a rule is unclear or doesn't fit what you see.
+
+**Before writing or changing a pipeline, update the topic file:**
+
+1. Pick the points below that this task needs.
+2. For each one without a current confirmed rule in the file, open the official documentation, and find the way it recommends now.
+3. Add one line per point to `docs/topics/deployment.md`: the rule with its link under "Confirmed", or "couldn't check" with the reason under "Not confirmed". The only valid reason is that the docs couldn't be opened or don't answer it. Already knowing the answer isn't one, because what you remember may describe an older version. Save only what the page says, with its exact conditions. Your own design choices aren't confirmed rules, so leave them out.
+
+Start the pipeline work when every point you picked has a line. Current releases and SHAs are the exception: look them up each time and don't save them. In a read-only task, put the lines in your report instead.
+
+Points to pick from:
 
 - **Versions:** current releases of every action, plugin, component and image, and how to pin each to a commit SHA or digest. If the project already pins versions, keep them unless the task is to upgrade. Look up releases and SHAs each time instead of saving them, because the pipeline file already records the pins.
 - **Untrusted changes:** what a pull or merge request from a fork can access, and which triggers give it secrets or write access.
@@ -19,11 +29,11 @@ Then read `docs/topics/deployment.md` if it exists. Use its answers for the poin
 - **Skipped and failed jobs:** what a required check reports when its job is skipped, or when a job it depends on fails.
 - **Shell behavior:** whether a failure in the middle of a pipe or a multi-line script fails the job.
 
-Save what you confirm to `docs/topics/deployment.md` in the project, creating it if needed (you don't have to ask first), so the next session doesn't repeat the search. Record the technology and version, the date checked, and an official docs link for each rule. List what you couldn't confirm separately, and tell the user about it.
+Create the topic file if it doesn't exist (you don't have to ask first). Record the technology and version and the date checked at the top, and tell the user about anything you couldn't check.
 
 If the file is out of date, recheck only the rules this task needs and replace each old rule with the rechecked one, so no rule appears twice. Move the rest under "Not rechecked since <old version or date>", and don't rely on them until they're checked.
 
-Never save guesses, secrets, internal hostnames or customer data. If the task is read-only, such as a review, report the findings instead of writing the file.
+Never save guesses, secrets, internal hostnames or customer data.
 
 ## Deploy and rollback
 

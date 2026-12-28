@@ -134,10 +134,12 @@ The [`project-spec`](../skills/project-spec/SKILL.md) skill owns the templates. 
 
 - Name one fixed topic file, and check that no other skill already uses a different name for the topic.
 - Read the spec and topic file before searching, and carry on from the repo if they don't exist. If the spec and the actual config disagree, tell the user.
+- Make the lookup a step with a visible result. Before writing anything, the agent picks the points the task needs and adds one line per point to the topic file: a rule with a link, or "couldn't check" with the reason. Already knowing the answer isn't a valid reason. Only telling the agent to look things up didn't work in trials.
+- Require the step in the `SKILL.md` line that links to the reference, and add a red flag for work done while a point had no line.
 - Search only for what's missing or out of date: the version doesn't match, or the platform has no version and the last check was more than 90 days ago.
 - When the file is out of date, recheck only the rules the task needs and replace each old one. Move the rest under "Not rechecked since <old version or date>", and don't rely on them until they're checked.
 - Trust a current file for writing or reviewing code. Open its sources again only before a risky action, such as running a production migration, or when a rule is unclear or doesn't fit what the agent sees.
-- Save only what the official docs confirm, with the link, version and date. Never save guesses, secrets, internal hostnames or customer data. Don't write files during a read-only task.
+- Save only what the official docs say, with their exact conditions and the link, version and date. The agent's own design choices aren't confirmed rules. Never save guesses, secrets, internal hostnames or customer data. Don't write files during a read-only task.
 - Don't save details that change with every release, such as the latest version or its SHA.
 
 For examples, see the "Look up first" sections in [`migrations.md`](../skills/database-schema-design/references/migrations.md) and [`deploy-and-security.md`](../skills/ci-cd-pipeline/references/deploy-and-security.md).
