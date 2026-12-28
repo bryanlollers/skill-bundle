@@ -60,13 +60,6 @@ Reran the webhook task three times on Haiku with the first version of the "test 
 
 Three more runs with the more specific rule: all three delivered and refused every internal address, and none had the bug. Two tested delivery. The third skipped it and said so. Two test servers were left running, so the rule now says to run the server inside the test script.
 
-## Maybe later
-
-The comparison above favors lookup lists and easily missed rules over general advice.
-
-- [ ] **performance-optimization:** how to choose a profiler and load testing tool for the project's stack, saved to a topic file. Don't list tools by stack.
-- [ ] **incident-response** and **documentation:** fuller postmortem, status update and ADR templates. The short versions in `SKILL.md` may be enough. `skill-anatomy.md` doesn't allow an `assets/` folder, so these would go in `references/`.
-
 ## Done
 
 - [x] Allow optional `references/` and `scripts/` folders in `skill-anatomy.md`, split by topic and never by stack.
@@ -86,3 +79,4 @@ The comparison above favors lookup lists and easily missed rules over general ad
 - [x] Tell the agent in `using-skills` to skip skills in the index that aren't installed.
 - [x] Compare results with and without the references, on a strong and a smaller model (2026-12-28). They help the smaller model much more, so they stay.
 - [x] **observability:** `references/slo-alerts.md`, with burn-rate numbers from the Google SRE Workbook, saved to `docs/topics/alerting.md`. No agent has tried it yet.
+- [x] **performance-optimization:** `references/measuring.md`, for choosing a profiler and load testing tool, saved to `docs/topics/performance-testing.md`. No agent has tried it yet.

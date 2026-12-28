@@ -12,6 +12,7 @@ Improve latency, throughput, or resource use where it matters, with measured bef
 Intuition about where code is slow is usually wrong. Optimizing without measuring wastes effort and adds complexity; profiling points to the few hot spots that dominate the cost.
 
 ## Optimization Techniques
+- Before choosing a profiler or running a load test, read [references/measuring.md](references/measuring.md), and check the tool details against the project's saved notes in `docs/topics/`, or the official docs for its stack.
 - Measure a baseline under realistic data and load before changing anything.
 - Optimize only what a profiler shows is hot. Check algorithmic cost, N+1 queries and missing indexes before caching.
 - Keep a change only if the re-measured numbers improve, and report the before/after figures.
