@@ -62,10 +62,9 @@ Three more runs with the more specific rule: all three delivered and refused eve
 
 ## Maybe later
 
-Decide after the comparison above.
+The comparison above favors lookup lists and easily missed rules over general advice.
 
 - [ ] **performance-optimization:** how to choose a profiler and load testing tool for the project's stack, saved to a topic file. Don't list tools by stack.
-- [ ] **observability:** SLO burn-rate alert examples.
 - [ ] **incident-response** and **documentation:** fuller postmortem, status update and ADR templates. The short versions in `SKILL.md` may be enough. `skill-anatomy.md` doesn't allow an `assets/` folder, so these would go in `references/`.
 
 ## Done
@@ -86,3 +85,4 @@ Decide after the comparison above.
 - [x] Try an approved `project-spec.md`, `deployment.md`, and installing without `project-spec` (2026-12-28, GitHub Actions deploy pipeline). Both sessions saved sourced notes. The one with a spec knew the repo's plan has no approval button and designed around it. The one without had to ask.
 - [x] Tell the agent in `using-skills` to skip skills in the index that aren't installed.
 - [x] Compare results with and without the references, on a strong and a smaller model (2026-12-28). They help the smaller model much more, so they stay.
+- [x] **observability:** `references/slo-alerts.md`, with burn-rate numbers from the Google SRE Workbook, saved to `docs/topics/alerting.md`. No agent has tried it yet.
