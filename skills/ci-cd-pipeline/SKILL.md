@@ -12,6 +12,7 @@ Automate build, test, and deploy so every change is checked and can ship safely 
 Manual builds and deploys are slow and error-prone. A reliable pipeline gives fast feedback, enforces quality gates, and makes releases routine instead of risky.
 
 ## Pipeline Techniques
+- Before writing or reviewing a pipeline, read [references/deploy-and-security.md](references/deploy-and-security.md), then check the syntax and defaults against the project's saved notes in `docs/topics/`, or the official docs for its CI platform.
 - Build the artifact once and promote the same artifact through every environment. Rebuilding per environment means production runs something that was never tested.
 - Pin tool and action versions, and cache dependencies by lockfile hash, so builds are fast and identical on every run.
 - Treat a flaky test as a failed build: fix it or quarantine it with a ticket. Retrying until green hides real bugs.
@@ -19,13 +20,16 @@ Manual builds and deploys are slow and error-prone. A reliable pipeline gives fa
 - Keep secrets in the CI secret store, scoped to the jobs that need them. Never echo them or pass them to builds from forks.
 
 ```yaml
+# Example for GitHub Actions. Fill in each <placeholder> from the official docs.
+permissions:
+  contents: read
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-<version>
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+      - uses: actions/checkout@<commit-sha>
+      - uses: actions/setup-node@<commit-sha>
+        with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm test
 ```

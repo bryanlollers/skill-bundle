@@ -15,6 +15,7 @@ Hardcoded strings and formats make adding a language a rewrite. Concatenated tex
 - Put every user-facing string in message files with stable keys. Never hardcode text in code.
 - Use whole messages with placeholders and plural rules, never concatenated fragments. Word order and plurals differ by language.
 - Format dates, numbers and currencies with the platform's locale APIs, and store times in UTC.
+- After changing JSON message files, run [scripts/check-messages.py](scripts/check-messages.py) from this skill's folder to find missing keys and mismatched placeholders: `python <skill-folder>/scripts/check-messages.py --style icu en.json fr.json`. Set `--style` to the project's placeholder syntax (`--help` lists them).
 - Leave room for text up to about 40% longer, and use logical CSS properties (`margin-inline-start`) so right-to-left layouts work.
 
 ```js

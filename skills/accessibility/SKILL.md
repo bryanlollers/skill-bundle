@@ -12,6 +12,8 @@ Make sure every feature can be perceived, operated, and understood with a keyboa
 Inaccessible interfaces lock out a large share of users and expose the product to legal risk. Accessibility built in from the start is cheap, while retrofitting it later means reworking markup, interactions, and design.
 
 ## Accessibility Patterns
+- Before building or reviewing a custom dialog, tabs, combobox, menu, accordion, switch, tooltip or live message, read [references/widget-patterns.md](references/widget-patterns.md) for its keyboard and ARIA behavior.
+- Don't judge contrast by eye. Run [scripts/contrast.py](scripts/contrast.py) from this skill's folder on each color pair, including hover, focus and dark mode: `python <skill-folder>/scripts/contrast.py <text-hex> <background-hex>`. Add `--type large` for large text, or `--type ui` for control borders, icons and focus outlines.
 - Never remove the focus outline without providing a visible replacement.
 - Test with a keyboard alone and with a screen reader. Automated checkers catch only part of the problems.
 - Use native HTML elements (button, label, dialog) before adding ARIA. Wrong ARIA is worse than no ARIA:

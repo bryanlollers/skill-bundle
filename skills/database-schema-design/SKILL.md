@@ -12,6 +12,7 @@ Create a schema that keeps data correct, supports the application's queries effi
 Schema mistakes spread to every layer and are painful to fix once there's production data. Good constraints and indexes prevent corrupt data and slow queries.
 
 ## Safe Migration Patterns
+- Before writing or reviewing a migration, read [references/migrations.md](references/migrations.md), then check each change against the project's saved notes in `docs/topics/`, or the official docs for its database and version. A change that's instant in one can block writes in another.
 - Make schema changes backward compatible: expand, migrate the data, then contract. Old and new code must both run during a deploy.
 - Never edit a migration that has already run in any shared environment. Add a new one.
 - Check new indexes with EXPLAIN, and test migrations on production-sized data. Locks on large tables cause outages.
@@ -24,7 +25,7 @@ ALTER TABLE users ADD COLUMN full_name text;
 
 -- 2. Migrate: backfill in batches to avoid long locks.
 UPDATE users SET full_name = name
-WHERE id IN (SELECT id FROM users WHERE full_name IS NULL LIMIT 10000);
+WHERE id IN (SELECT id FROM users WHERE full_name IS NULL AND name IS NOT NULL LIMIT 10000);
 
 -- 3. Switch reads to full_name. Deploy.
 -- 4. Contract: once no code reads the old column, drop it.

@@ -1,10 +1,10 @@
 # Skill Bundle
 
-Agent-agnostic skills that teach AI coding agents how to approach common software engineering tasks. Each skill is a single `SKILL.md`.
+Agent-agnostic skills that teach AI coding agents how to approach common software engineering tasks. Each skill is a folder with a `SKILL.md`, and some include reference files and small scripts (Python 3, standard library only) that the agent uses only when needed.
 
 ## Install
 
-Copy the folders from `skills/` to wherever your agent loads skills from.
+Copy the whole folders from `skills/`, not just the `SKILL.md` files, to wherever your agent loads skills from.
 
 - **Agents with native skill support** load a skill on their own when your request matches its `description`. For example, Claude Code reads skills from `.claude/skills/` in a project or from `~/.claude/skills/`. Check your agent's documentation for its skills folder.
 - **Agents without native skill support:** tell the agent, for example in its instruction or rules file, to read `using-skills/SKILL.md` first. That skill indexes every other skill and explains how to load one by reading its file.
@@ -17,6 +17,7 @@ Copy the folders from `skills/` to wherever your agent loads skills from.
 | Plan | [requirements-clarification](skills/requirements-clarification/SKILL.md) | Turn vague requests into acceptance criteria |
 | Plan | [task-breakdown](skills/task-breakdown/SKILL.md) | Split work into small tasks that ship on their own, with estimates |
 | Plan | [codebase-onboarding](skills/codebase-onboarding/SKILL.md) | Understand an unfamiliar codebase before changing it |
+| Plan | [project-spec](skills/project-spec/SKILL.md) | Save the project's stack and confirmed docs lookups for later sessions |
 | Design | [system-design](skills/system-design/SKILL.md) | Scalable, reliable architectures with the trade-offs spelled out |
 | Design | [api-design](skills/api-design/SKILL.md) | Consistent REST and RPC APIs that can be versioned |
 | Design | [database-schema-design](skills/database-schema-design/SKILL.md) | Schemas, indexes and safe migrations |

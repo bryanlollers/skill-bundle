@@ -12,6 +12,11 @@ Lower the application's attack surface by finding and fixing exploitable weaknes
 One injection flaw or leaked secret can compromise users and data. Building security checks into regular development is much cheaper than handling a breach.
 
 ## Secure Coding Patterns
+- Before writing or reviewing code in one of these areas, read its reference:
+  - Login, sessions, access checks, password reset, JWT or OAuth: [references/auth-and-sessions.md](references/auth-and-sessions.md)
+  - Accepting, processing or serving user files: [references/file-uploads.md](references/file-uploads.md)
+  - Requests to a URL or host a user can influence, such as webhooks and link previews: [references/ssrf.md](references/ssrf.md)
+  - Security headers, CSP, CORS or HSTS: [references/security-headers.md](references/security-headers.md)
 - Enforce authorization on the server for every request, and deny by default. Hiding a button is not access control.
 - Never put secrets in source code, logs, error messages or URLs.
 - Use well-known libraries for crypto, auth and sessions. Never write your own.

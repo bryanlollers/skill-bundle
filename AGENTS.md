@@ -11,3 +11,7 @@ These instructions are for agents working on this repository: maintaining the sk
 Before you create, edit, or review anything in `skills/`, read [`references/skill-anatomy.md`](references/skill-anatomy.md) and follow it. It defines the folder layout, the frontmatter format (including where triggers go), and the required body sections.
 
 After changing a skill, check it against the checklist in that file.
+
+## Open work
+
+Planned work is in [`references/todo-list.md`](references/todo-list.md). Read it when you're asked to continue the work or pick the next task, and update it when you finish an item.

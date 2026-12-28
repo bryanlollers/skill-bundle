@@ -18,7 +18,7 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 4. Load each chosen skill: use the agent's built-in skill loading if it has one, otherwise read `<name>/SKILL.md` in the folder next to this skill (the index links are relative to this file) with a file-read tool.
 5. Load at most three skills per phase, the most specific first.
 6. If nothing in the index fits, go ahead without a skill and tell the user that no skill applied.
-7. Only use skill names from the index. Never invent one.
+7. Only use skill names from the index. Never invent one. If a skill in the index isn't installed, skip it and use the next best match.
 
 ## Skill index
 | Phase | Skill | Pick when |
@@ -26,6 +26,7 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 | Plan | [requirements-clarification](../requirements-clarification/SKILL.md) | Vague requests, user stories, acceptance criteria |
 | Plan | [task-breakdown](../task-breakdown/SKILL.md) | Splitting work into tickets, estimates, implementation plans |
 | Plan | [codebase-onboarding](../codebase-onboarding/SKILL.md) | Unfamiliar repo, 'where is X implemented', learning conventions |
+| Plan | [project-spec](../project-spec/SKILL.md) | `docs/project-spec.md`, tech stack notes, saving looked-up docs in `docs/topics/` |
 | Design | [system-design](../system-design/SKILL.md) | Architecture, design docs, scaling a service |
 | Design | [api-design](../api-design/SKILL.md) | New or changed endpoints, OpenAPI, error formats, versioning |
 | Design | [database-schema-design](../database-schema-design/SKILL.md) | Tables, indexes, migrations, data integrity |
