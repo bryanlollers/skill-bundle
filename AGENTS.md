@@ -12,6 +12,4 @@ Before you create, edit, or review anything in `skills/`, read [`references/skil
 
 After changing a skill, check it against the checklist in that file.
 
-## Open work
-
-Planned work is in [`references/todo-list.md`](references/todo-list.md). Read it when you're asked to continue the work or pick the next task, and update it when you finish an item.
+When you're asked to test skills with agents, follow [`references/skill-testing.md`](references/skill-testing.md). It has the setup, the scenarios and how to judge a run.

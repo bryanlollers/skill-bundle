@@ -16,6 +16,9 @@ Users judge quality and trust within seconds of seeing an interface, and inconsi
 - Use a spacing scale (such as 4 or 8 px steps) and a small type scale, so layouts line up and hierarchy is clear.
 - Design mobile first, and let layouts flow with flexbox, grid and relative units instead of fixed widths.
 - Check text contrast (at least 4.5:1 for body text) and a visible focus style in both light and dark themes.
+- Use the project's existing tokens, theme and styling approach before adding any. A second system drifts from the first.
+
+Example with CSS custom properties, for a project with no tokens yet:
 
 ```css
 :root {

@@ -1,6 +1,6 @@
 ---
 name: security-hardening
-description: "Finds and fixes common security vulnerabilities (OWASP Top 10) in application code and configuration. Use when handling user input, authentication, authorization, file uploads, or secrets, or when the user asks for a security review or mentions OWASP, CVEs, or pentest findings."
+description: "Finds and fixes common security vulnerabilities (OWASP Top 10) in application code and configuration. Use when handling user input, authentication, sessions, authorization, file uploads, or secrets, when a framework upgrade affects sign-in, or when the user asks for a security review or mentions OWASP, CVEs, or pentest findings."
 ---
 
 # Security Hardening
@@ -12,14 +12,11 @@ Lower the application's attack surface by finding and fixing exploitable weaknes
 One injection flaw or leaked secret can compromise users and data. Building security checks into regular development is much cheaper than handling a breach.
 
 ## Secure Coding Patterns
-- Before writing or reviewing code in one of these areas, read its reference:
-  - Login, sessions, access checks, password reset, JWT or OAuth: [references/auth-and-sessions.md](references/auth-and-sessions.md)
-  - Accepting, processing or serving user files: [references/file-uploads.md](references/file-uploads.md)
-  - Requests to a URL or host a user can influence, such as webhooks and link previews: [references/ssrf.md](references/ssrf.md)
-  - Security headers, CSP, CORS or HSTS: [references/security-headers.md](references/security-headers.md)
 - Enforce authorization on the server for every request, and deny by default. Hiding a button is not access control.
 - Never put secrets in source code, logs, error messages or URLs.
 - Use well-known libraries for crypto, auth and sessions. Never write your own.
+- Don't assume the framework protects a route. Confirm that its session, request-forgery and escaping protections are on for this version and configuration, and state anything you couldn't verify.
+- For session changes, framework or auth upgrades, or reliance on a built-in protection, see [Sessions and framework defaults](references/sessions-and-framework-defaults.md).
 - Use parameterized queries and context-aware output encoding. Never build SQL, shell commands or HTML by joining strings:
 
 ```python

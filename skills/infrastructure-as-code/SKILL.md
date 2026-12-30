@@ -12,13 +12,14 @@ Describe every environment's infrastructure in code so it can be reviewed, repro
 Hand-built infrastructure drifts, can't be reviewed, and can't be rebuilt after a disaster. One unreviewed change to a network rule, permission or database can cause an outage or a breach.
 
 ## Infrastructure Techniques
-- Always review the plan before applying, and treat any planned destroy or replace of a stateful resource as a stop sign.
+- Always review the plan before applying, and treat any planned destroy or replace of a stateful resource as a stop sign. What forces a replace varies by provider version, so trust the plan over memory.
 - Keep state remote, locked and backed up. Never commit state files, since they often contain secrets.
 - Use the same modules for every environment, with differences only in variables.
 - Pin provider and module versions, and protect databases and storage from deletion.
 - Grant the least privilege needed, and never put secrets in code or variables files.
+- For an unexpected replace, or to rename, move or import a resource, see [Replacing and moving resources](references/replacing-and-moving-resources.md).
 
-Example for Terraform on AWS:
+Example for Terraform and AWS:
 
 ```hcl
 resource "aws_db_instance" "orders" {

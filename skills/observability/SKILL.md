@@ -12,10 +12,10 @@ Make every production service answer "is it healthy, and if not, why?" through c
 Without good telemetry, incidents are found by users and debugged by guesswork. Structured, correlated signals cut time-to-detect and time-to-resolve, and alerting on symptoms instead of every cause keeps on-call engineers from tuning out the noise.
 
 ## Observability Techniques
-- Before writing or reviewing SLO alerts, read [references/slo-alerts.md](references/slo-alerts.md) for burn-rate thresholds, and complete its lookup step: every detail the task needs gets a line in `docs/topics/alerting.md` before you write alerts.
 - Alert on symptoms users feel, such as error rate and latency against the SLO, not on every possible cause.
 - Give every alert a clear action. If no one needs to act, it isn't an alert.
 - Never log secrets or personal data.
+- Use the project's existing logger, metric names and trace propagation. Check what its instrumentation already records before adding more, since duplicates distort counts.
 - Log structured events with a correlation ID so a single request can be traced across services:
 
 ```json
@@ -23,7 +23,6 @@ Without good telemetry, incidents are found by users and debugged by guesswork. 
 ```
 
 ## Red Flags
-- An SLO alert was written while a monitoring system detail it needs had no line in the topic file.
 - Alerts that fire often and are routinely ignored.
 - Log lines built by string formatting, with no fields to filter on.
 - Errors logged without a trace or request ID.

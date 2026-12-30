@@ -16,8 +16,9 @@ Config scattered across code and files causes "works on my machine" bugs, and a 
 - Keep secrets in a secret manager, never in the repository. Commit an example file with every key and no real values.
 - Give every flag an owner and a removal date, and delete it once it's fully rolled out.
 - Make defaults safe: a missing flag should mean the old, tested behavior.
+- Extend the project's existing config module, and check which source wins when a value is set in several places, and whether it is read at build time or at startup. Values built into client code are public.
 
-Example for Python with Pydantic:
+Example in Python with a settings library:
 
 ```python
 class Settings(BaseSettings):

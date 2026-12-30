@@ -13,8 +13,9 @@ Every dependency is code you ship but don't control. Letting them rot turns rout
 
 ## Dependency Techniques
 - Commit the lockfile, and upgrade one major version at a time.
-- Read the changelog for breaking changes before upgrading, not after the build fails.
+- Read the official release notes for every version you cross before upgrading, not after the build fails. Check the project's code and settings, including production overrides, for anything they list as removed or changed.
 - Before adding a package, check its maintenance, license and size, and whether a few lines of code would do instead.
+- Use the package manager the project's lockfile belongs to, and its install command that fails when the lockfile is out of date. Check that the new version supports the project's runtime version.
 
 ## Red Flags
 - A lockfile missing from the repo, or regenerated wholesale in an unrelated PR.

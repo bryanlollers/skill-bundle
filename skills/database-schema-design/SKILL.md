@@ -12,28 +12,12 @@ Create a schema that keeps data correct, supports the application's queries effi
 Schema mistakes spread to every layer and are painful to fix once there's production data. Good constraints and indexes prevent corrupt data and slow queries.
 
 ## Safe Migration Patterns
-- Before writing or reviewing a migration, read [references/migrations.md](references/migrations.md), and complete its lookup step: every detail the task needs gets a line in `docs/topics/database-migrations.md` before you write the migration. A change that's instant in one can block writes in another.
-- Make schema changes backward compatible: expand, migrate the data, then contract. Old and new code must both run during a deploy.
-- Never edit a migration that has already run in any shared environment. Add a new one.
-- Check new indexes with EXPLAIN, and test migrations on production-sized data. Locks on large tables cause outages.
-
-Renaming a column without downtime (PostgreSQL):
-
-```sql
--- 1. Expand: add the new column. Deploy code that writes to both.
-ALTER TABLE users ADD COLUMN full_name text;
-
--- 2. Migrate: backfill in batches to avoid long locks.
-UPDATE users SET full_name = name
-WHERE id IN (SELECT id FROM users WHERE full_name IS NULL AND name IS NOT NULL LIMIT 10000);
-
--- 3. Switch reads to full_name. Deploy.
--- 4. Contract: once no code reads the old column, drop it.
-ALTER TABLE users DROP COLUMN name;
-
--- Build indexes on large tables without blocking writes:
-CREATE INDEX CONCURRENTLY idx_orders_created_at ON orders (created_at);
-```
+- Make schema changes backward compatible: expand, migrate the data, then contract. Old and new code must both run during a deploy. Never edit a migration that has already run in any shared environment. Add a new one.
+- Avoid long locks on large tables. Backfill in batches, committing after each one, and build indexes with the database's online option, such as `CREATE INDEX CONCURRENTLY` in PostgreSQL. Then check that the index is valid: a failed build can leave an unusable one, which 'if not exists' hides.
+- A lock lasts until its transaction ends. Never put a brief strong lock and a long scan in one transaction: add an unvalidated constraint in one migration and validate it in the next.
+- Check new indexes with EXPLAIN, and test migrations on production-sized data.
+- Supported features, locking and rollback depend on the deployed database version. Look it up in the project's deployment files, not the local setup, and answer for that version. State any conflict or anything you couldn't verify.
+- Only for a rename, type change or backfill of a column already in use, see [Safe migrations](references/safe-migrations.md). New tables and indexes don't need it.
 
 ## Common Rationalizations
 | Rationalization | Reality |
@@ -43,7 +27,6 @@ CREATE INDEX CONCURRENTLY idx_orders_created_at ON orders (created_at);
 | "We'll add the constraints later." | Bad data gets in immediately, and cleaning it up later is far harder than preventing it. |
 
 ## Red Flags
-- A migration was written while a database detail it needs had no line in the topic file.
 - `ALTER TABLE ... RENAME` or `DROP COLUMN` in the same deploy as the code change.
 - An index created without `CONCURRENTLY` (or your database's equivalent) on a large table.
 - An edit to a migration file that has already been applied.
