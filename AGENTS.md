@@ -11,3 +11,5 @@ These instructions are for agents working on this repository: maintaining the sk
 Before you create, edit, or review anything in `skills/`, read [`references/skill-anatomy.md`](references/skill-anatomy.md) and follow it. It defines the folder layout, the frontmatter format (including where triggers go), and the required body sections.
 
 After changing a skill, check it against the checklist in that file.
+
+When you're asked to test skills with agents, follow [`references/skill-testing.md`](references/skill-testing.md). It has the setup, the scenarios and how to judge a run.
