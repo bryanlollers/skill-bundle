@@ -16,6 +16,7 @@ Intuition about where code is slow is usually wrong. Optimizing without measurin
 - Optimize only what a profiler shows is hot. Check algorithmic cost, N+1 queries and missing indexes before caching.
 - Keep a change only if the re-measured numbers improve, and report the before/after figures.
 - Load test against a production-like environment with realistic traffic mix and data volume, ramping up until latency or errors break the target. Report p95/p99 latency and error rate, not averages.
+- Profile with a tool made for the project's runtime, on a production build. Debug builds and development modes have different hot spots.
 
 ## Common Rationalizations
 | Rationalization | Reality |

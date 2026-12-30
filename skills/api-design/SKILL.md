@@ -14,6 +14,7 @@ An API is a long-lived promise. Inconsistent naming, vague errors, or breaking c
 ## API Design Patterns
 - Once clients depend on an API, change it only by adding to it. Renaming or removing fields needs a new version.
 - Make retried writes safe with idempotency keys.
+- Match the API's existing naming, pagination, versioning and error format, even if you'd choose differently for a new one. Check what the framework returns by default for validation errors and unknown routes, so those match too.
 - Use one error body shape and one naming style across every endpoint:
 
 ```json

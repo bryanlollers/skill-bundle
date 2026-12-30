@@ -15,6 +15,7 @@ Tests are the safety net that makes refactoring and shipping safe. Flaky or impl
 - Test behavior through public interfaces, not private internals, so refactors don't break tests.
 - Check that a new test fails when the code is broken. A test that can't fail proves nothing.
 - Keep tests deterministic: no real network, no sleeps, and fixed clocks and random seeds.
+- Use the project's own test runner, helpers and fixtures, and copy a nearby test's setup. Confirm the command actually ran the new test, since some runners pass when nothing matches.
 - Name tests after the behavior and use Arrange–Act–Assert:
 
 ```python

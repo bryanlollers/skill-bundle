@@ -4,15 +4,17 @@ The conventions for writing a skill in this bundle. Every skill in [`skills/`](.
 
 ## Layout
 
-Each skill is its own folder under `skills/`, with a single `SKILL.md` inside:
+Each skill is its own folder under `skills/`, with a `SKILL.md` inside and, only where it helps, a few reference files:
 
 ```
 skills/
   <skill-name>/
     SKILL.md
+    references/        # optional
+      <topic>.md
 ```
 
-- Folder names are lowercase kebab-case, such as `code-review` or `database-schema-design`.
+- Folder names are lowercase kebab-case, such as `code-review` or `database-schema-design`. Reference file names are too, and they name a technical topic, such as `safe-migrations.md`.
 - The folder name must match the `name` field in the frontmatter.
 
 ## Template
@@ -34,6 +36,7 @@ description: "<Verb>s <what the skill provides, in third person>. Use when <trig
 ## <Topic> Techniques            <!-- optional, e.g. "Safe Migration Patterns" -->
 - <Rule, "never", or known trap, with a short reason>
 <Code example, template, or config, if it prevents mistakes>
+- For <specific scenario>, see [<Topic>](references/<topic>.md).   <!-- optional -->
 
 ## Common Rationalizations       <!-- optional -->
 | Rationalization | Reality |
@@ -77,7 +80,7 @@ Under the H1 title, the body has two required sections, then up to three optiona
 |---|---|---|
 | `## Goal` | What a successful result looks like | 1–2 sentences |
 | `## Why` | Why that result matters, and the cost of skipping it | 2–3 sentences |
-| `## <Topic> Techniques` / `Patterns` *(optional)* | Rules and traps for specific scenarios, plus code examples, templates or config | 3–5 bullets, plus at most one short example |
+| `## <Topic> Techniques` / `Patterns` *(optional)* | Rules and traps for specific scenarios, plus code examples, templates or config | 3–5 bullets, not counting a link to a reference, plus at most one short example |
 | `## Common Rationalizations` *(optional)* | A table of excuses agents use to skip the right approach, each with why it's wrong | 2–4 rows |
 | `## Red Flags` *(optional)* | Observable signs that the skill is being violated; doubles as a review checklist | 3–4 bullets |
 
@@ -93,6 +96,62 @@ Leave these out of the body:
 
 - **No `## Use when` section.** Triggers go in the `description` only. A copy in the body is read only after the skill has already loaded, so it does nothing.
 - **No `## Steps` section.** A skill states the outcome and the reason for it, and the agent works out the method itself. Rules that must not be missed go in the Techniques section.
+
+### Optional references
+
+A reference holds specialized detail that only some of a skill's tasks need. Most skills don't need one, and a simple task should usually be done without opening any.
+
+**What goes where**
+
+- **Keep in `SKILL.md`:** any rule whose omission would make the skill unsafe or wrong, along with the main principles and common failure signs. The skill must still work if every reference is skipped or missing.
+- **Move to a reference:** long examples, uncommon edge cases, decision tables, templates and specialized troubleshooting.
+- **Don't split** a short skill when the link and the extra file would cost about as much as they save.
+
+**Linking**
+
+- Put the link in the Techniques or Patterns section, beside a short cue naming the scenario: "For a live column rename or a staged backfill, see [Safe migrations](references/safe-migrations.md)." The agent must be able to decide from the cue without opening the file. Avoid "see also" and "for more details".
+- Use a relative link that stays inside the skill's folder. Keep references one level deep, and never make one depend on another.
+- Never make reading a reference a required step. Agents open one when its cue matches the task, and skip it when the core is enough.
+
+**Content**
+
+- Use plain Markdown on one technical topic. Don't depend on a specific agent or tool.
+- Don't require directory scans, a project spec, saved notes or generated project files.
+- Where behavior differs between stacks, follow [Stack-dependent guidance](#stack-dependent-guidance).
+
+**Size:** rough targets, not limits. Never cut safety guidance to meet one.
+
+| Component | Approximate tokens |
+|---|---:|
+| Description | 50–100 |
+| Core body | 300–600 |
+| Each reference cue | 10–25 |
+| Each reference | 300–1,000 |
+
+### Stack-dependent guidance
+
+Some decisions depend on the project's framework, runtime or database. Agents using a skill never see this file, so where a skill has such a decision, put a short version of the relevant rule in the skill itself. Don't add it to skills that have none, and don't rely on a shared discovery skill.
+
+**What to ask of the agent**
+
+- **Inspect only what the decision needs:** nearby code for conventions, active configuration for overrides, and existing project docs for context. Reuse what the session has already established. If a nearby example settles the question, stop there.
+- **Establish the version when it matters:** use the lockfile for the resolved version and the deployment definition for the deployed one. A declared version range doesn't show what is running.
+- **Handle conflicts openly:** if docs disagree with code or configuration, work out which applies to the target environment, and flag any difference that remains and affects the result.
+- **Verify the specific question** in the official documentation for that version when an API is unfamiliar, a version changes, or the behavior is consequential, such as migration locks or session invalidation. An existing usage example doesn't prove that something is safe.
+- **State what couldn't be verified** and how it affects the proposed change.
+
+These are criteria, not steps. Never write them as a required sequence.
+
+**In `SKILL.md`:** name the specific decision that varies, such as "check the client library's default timeout and built-in retries". A generic "check your stack" adds tokens without changing what an agent does. If an example only fits one stack, say which one it is for.
+
+**In a reference:** add a `## Stack-specific considerations` section only where behavior varies between implementations. Describe the questions that matter for the topic. Leave out vendor-specific instructions, release tables and exhaustive checklists, and keep essential safety rules in `SKILL.md`. For example:
+
+```markdown
+## Stack-specific considerations
+
+If writes must continue during the change, verify which locks the
+operation takes in the deployed database version, and for how long.
+```
 
 ### Exception: `using-skills`
 
@@ -132,6 +191,9 @@ To place a new skill, ask in which phase it is used most. A skill can still load
 - [ ] The `description` is quoted, has no double quotes inside, starts with what the skill does in the third person, includes a "Use when…" clause, doesn't summarize the workflow, and is at most 1024 characters.
 - [ ] The body has `## Goal` and `## Why`. Any optional sections (`## <Topic> Techniques`/`Patterns`, `## Common Rationalizations`, `## Red Flags`) come in that order and only where they add real value.
 - [ ] Running `grep -c "^## " skills/<name>/SKILL.md` prints a number from `2` to `5`.
+- [ ] Any file in `references/` is linked from `SKILL.md` beside a cue that names its scenario, and the link works from the installed skill folder.
+- [ ] No reference needs another reference, a specific agent or a particular tool, and the safety rules still hold if every reference is skipped.
+- [ ] Where a decision depends on the stack, the skill says what to inspect or verify for that decision only, and to state what couldn't be verified. Any `## Stack-specific considerations` section is in a reference, not in `SKILL.md`.
 - [ ] The skill belongs to exactly one phase, and has a row in the `using-skills` **Skill index** and in the README table for that phase.
 - [ ] Running `scripts/check-skill-index.sh` prints `OK`.
 

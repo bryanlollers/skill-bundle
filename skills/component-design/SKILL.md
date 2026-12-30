@@ -16,6 +16,7 @@ Components are reused everywhere, so a confusing API or a missing state is a bug
 - Keep the props API small. Prefer composition (children or slots) over a growing list of boolean flags.
 - Let the parent own data and side effects. A presentational component that only takes props is easy to test, reuse and preview.
 - Forward standard attributes (`className`, `id`, `aria-*`, refs) so consumers can style and label the component without forking it.
+- Follow the closest existing component for props, slots, events and styling. Those conventions, and how attributes are forwarded, differ by framework and version, so check the docs only where no local example settles it.
 
 ## Red Flags
 - Props like `isPrimary`, `isLarge`, `isCompact`, `hideIcon` piling up on one component.

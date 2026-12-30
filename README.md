@@ -1,10 +1,10 @@
 # Skill Bundle
 
-Agent-agnostic skills that teach AI coding agents how to approach common software engineering tasks. Each skill is a single `SKILL.md`.
+Agent-agnostic skills that teach AI coding agents how to approach common software engineering tasks. Each skill is a folder with a `SKILL.md`. Some also have a `references/` folder with detail the agent opens only when a task needs it.
 
 ## Install
 
-Copy the folders from `skills/` to wherever your agent loads skills from.
+Copy the whole folders from `skills/`, including any `references/` inside them, to wherever your agent loads skills from.
 
 - **Agents with native skill support** load a skill on their own when your request matches its `description`. For example, Claude Code reads skills from `.claude/skills/` in a project or from `~/.claude/skills/`. Check your agent's documentation for its skills folder.
 - **Agents without native skill support:** tell the agent, for example in its instruction or rules file, to read `using-skills/SKILL.md` first. That skill indexes every other skill and explains how to load one by reading its file.

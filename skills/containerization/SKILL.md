@@ -12,7 +12,7 @@ Produce container images that are minimal, build quickly through good layer cach
 Bloated or careless images slow every build and deploy, enlarge the attack surface, and hide environment drift. A well-built image is the unit of deployment, so its quality shapes reliability and security everywhere it runs.
 
 ## Container Patterns
-A multi-stage build with a small runtime image and a non-root user:
+A multi-stage build with a small runtime image and a non-root user. This example is for Node.js, so use the project's own runtime, version and build output:
 
 ```dockerfile
 FROM node:22-slim AS build
@@ -32,6 +32,8 @@ CMD ["node", "dist/server.js"]
 
 - Copy dependency manifests before the source code so the dependency layer stays cached.
 - Pin base image versions, and add a `.dockerignore` that excludes `.git`, `node_modules` and `.env`.
+- Take the runtime version from the project, and check that its native dependencies work on the chosen base image and target architecture. Start the image, don't just build it.
+- For choosing a base image, or a container that won't start, stop cleanly or run elsewhere, see [Base images and runtime behavior](references/base-images-and-runtime.md).
 
 ## Red Flags
 - No `USER` instruction, so the container runs as root.

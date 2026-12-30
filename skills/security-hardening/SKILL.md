@@ -15,6 +15,8 @@ One injection flaw or leaked secret can compromise users and data. Building secu
 - Enforce authorization on the server for every request, and deny by default. Hiding a button is not access control.
 - Never put secrets in source code, logs, error messages or URLs.
 - Use well-known libraries for crypto, auth and sessions. Never write your own.
+- Don't assume the framework protects a route. Confirm that its session, request-forgery and escaping protections are on for this version and configuration, and state anything you couldn't verify.
+- For session changes, framework or auth upgrades, or reliance on a built-in protection, see [Sessions and framework defaults](references/sessions-and-framework-defaults.md).
 - Use parameterized queries and context-aware output encoding. Never build SQL, shell commands or HTML by joining strings:
 
 ```python

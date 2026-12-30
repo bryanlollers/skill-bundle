@@ -14,9 +14,11 @@ Unhandled errors crash processes, and swallowed errors turn into corrupt data an
 ## Error Handling Techniques
 - Catch an error only where you can do something useful: recover, add context, or turn it into a clear response. Otherwise let it propagate.
 - Set a timeout on every network call. A call with no timeout can hang a worker forever.
-- Retry only transient failures, and only for operations that are safe to repeat, with exponential backoff, jitter and a limit.
+- Retry only transient failures, and only for operations that are safe to repeat, with exponential backoff, jitter and a limit. Check what the client library already does: its default timeout and built-in retries vary, and stacked retries multiply.
 - Keep the original error when wrapping, and log it once at the boundary, not at every layer.
 - Show users what happened and what they can do, never stack traces or internal details.
+
+Example in Python:
 
 ```python
 try:

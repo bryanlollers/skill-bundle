@@ -14,6 +14,7 @@ Inaccessible interfaces lock out a large share of users and expose the product t
 ## Accessibility Patterns
 - Never remove the focus outline without providing a visible replacement.
 - Test with a keyboard alone and with a screen reader. Automated checkers catch only part of the problems.
+- Check what the project's component library already handles, such as focus and keyboard behavior, by testing the rendered result. On native mobile or desktop, use the platform's accessibility API instead of HTML and ARIA.
 - Use native HTML elements (button, label, dialog) before adding ARIA. Wrong ARIA is worse than no ARIA:
 
 ```html

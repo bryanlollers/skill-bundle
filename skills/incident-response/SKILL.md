@@ -15,19 +15,8 @@ During an outage every minute costs users and trust, and the urge to find the ro
 - Mitigate first: roll back, fail over, or turn off the feature flag before looking for the root cause.
 - Keep a timestamped timeline of actions and observations as you go. The postmortem depends on it.
 - Post status updates at a fixed interval, even if there's no news.
-- In the postmortem, fix systems and processes, not people. Never name anyone as the cause.
-
-Postmortem template:
-
-```markdown
-# Postmortem: <title> (<date>)
-**Impact:** who was affected, how, and for how long
-**Detection:** how we found out, and how long that took
-**Timeline:** timestamped events, from first signal to resolution
-**Root cause:** the technical and process conditions that allowed it
-**What went well / what didn't**
-**Action items:** owner, due date, and the ticket for each
-```
+- In the postmortem, fix systems and processes, not people. Never name anyone as the cause, and give every action item an owner and a due date.
+- When writing the postmortem, after service is restored, see [Postmortem](references/postmortem.md) for a template.
 
 ## Common Rationalizations
 | Rationalization | Reality |
