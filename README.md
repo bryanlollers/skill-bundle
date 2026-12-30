@@ -48,4 +48,4 @@ Copy the whole folders from `skills/`, including any `references/` inside them, 
 
 ## Contributing
 
-Read [references/skill-anatomy.md](references/skill-anatomy.md) before you add or edit a skill. When you add a skill, also add a row for it to the skills table above under the appropriate phase.
+Read [docs/skill-anatomy.md](docs/skill-anatomy.md) before you add or edit a skill. When you add a skill, also add a row for it to the skills table above under the appropriate phase.
