@@ -12,11 +12,22 @@ Keep each business rule true however operations overlap, enforce it where all wr
 Code that checks and then writes works in every single-user test and fails under real traffic. The result is oversold stock, lost edits or double spending, which is hard to reproduce and expensive to put right.
 
 ## Concurrency Techniques
+Pick the protection that matches the rule:
+
+| Scenario | Recommended action |
+|---|---|
+| A change depends on one row's current value | Use a conditional update that repeats the check in its `WHERE` clause, or lock the row before reading it. |
+| Only one record may exist | Add a unique constraint and handle the violation. |
+| The rule spans rows, such as a total or a limit | Lock a shared parent row, keep a guarded counter, or use serializable isolation for every writer. Updating separate rows doesn't conflict. |
+| A lock can expire while its holder is still working | Have the store reject writes from a stale holder, for example by checking a version that rises with each lock. |
+
+These apply in every case:
+
 - State the rule that must hold, then find every path that writes to that state, including jobs and admin tools. One unprotected writer breaks it.
-- Make the check and the write one atomic step in the shared store: a unique constraint, a conditional update, or a lock taken before the read. An in-process lock doesn't cover other instances.
-- A transaction alone doesn't prevent races. Check the isolation level in use and what it guarantees in the deployed database. Where it can abort a conflicting transaction, retry the whole transaction, including its reads, with a limit.
-- For a rule that spans rows, such as a total or a limit, updating separate rows doesn't conflict. Lock a shared parent row, keep a guarded counter, or use serializable isolation for every writer.
-- Take locks in a consistent order, and don't make network calls while holding them. A lock with an expiry can lapse while its holder is still working, so the store must also reject writes from a stale holder.
+- Make the check and the write one atomic step in the shared store. An in-process lock doesn't cover other instances.
+- A transaction alone doesn't prevent races. Check what the isolation level in use guarantees in the deployed database.
+- Where the database can abort a conflicting transaction, retry all of it, including its reads, with a limit.
+- Take locks in a consistent order, and don't make network calls while holding them.
 
 Example in SQL, reserving a seat:
 

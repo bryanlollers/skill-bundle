@@ -12,12 +12,18 @@ Create a schema that keeps data correct, supports the application's queries effi
 Schema mistakes spread to every layer and are painful to fix once there's production data. Good constraints and indexes prevent corrupt data and slow queries.
 
 ## Safe Migration Patterns
-- Make schema changes backward compatible: expand, migrate the data, then contract. Old and new code must both run during a deploy. Never edit a migration that has already run in any shared environment. Add a new one.
-- Avoid long locks on large tables. Backfill in batches, committing after each one, and build indexes with the database's online option, such as `CREATE INDEX CONCURRENTLY` in PostgreSQL. Then check that the index is valid: a failed build can leave an unusable one, which 'if not exists' hides.
-- A lock lasts until its transaction ends. Never put a brief strong lock and a long scan in one transaction: add an unvalidated constraint in one migration and validate it in the next.
-- Check new indexes with EXPLAIN, and test migrations on production-sized data.
-- Supported features, locking and rollback depend on the deployed database version. Look it up in the project's deployment files, not the local setup, and answer for that version. State any conflict or anything you couldn't verify.
-- Only for a rename, type change or backfill of a column already in use, see [Safe migrations](references/safe-migrations.md). New tables and indexes don't need it.
+| Rule | What to do and why |
+|---|---|
+| Keep schema changes backward compatible | Expand, migrate the data, then contract. Old and new code must both run during a deploy. |
+| Never edit a migration that has run in a shared environment | Add a new one. |
+| Backfill in batches | Commit after each one, to avoid long locks on large tables. |
+| Build indexes on large tables online | Use the database's online option, such as `CREATE INDEX CONCURRENTLY` in PostgreSQL. |
+| Check that a new index is valid | A failed online build can leave an unusable one, which 'if not exists' hides. |
+| Never put a brief strong lock and a long scan in one transaction | A lock lasts until its transaction ends. Add an unvalidated constraint in one migration and validate it in the next. |
+| Test before release | Check new indexes with EXPLAIN, and run migrations on production-sized data. |
+| Answer for the deployed database version | Features, locking and rollback depend on it. Look it up in the project's deployment files, not the local setup. State any conflict or anything you couldn't verify. |
+
+Only for a rename, type change or backfill of a column already in use, see [Safe migrations](references/safe-migrations.md). New tables and indexes don't need it.
 
 ## Common Rationalizations
 | Rationalization | Reality |

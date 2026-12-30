@@ -12,12 +12,17 @@ Automate build, test, and deploy so every change is checked and can ship safely 
 Manual builds and deploys are slow and error-prone. A reliable pipeline gives fast feedback, enforces quality gates, and makes releases routine instead of risky.
 
 ## Pipeline Techniques
-- Build the artifact once and promote the same artifact through every environment. Rebuilding per environment means production runs something that was never tested.
-- Pin tool and action versions, and cache dependencies by lockfile hash, so builds are fast and identical on every run.
-- Treat a flaky test as a failed build: fix it or quarantine it with a ticket. Retrying until green hides real bugs.
-- Make every deploy reversible: tag releases with a version, keep the previous artifact, and roll out in stages (canary or percentage) with an automatic rollback on failing health checks. Confirm what a rollback restores on this platform.
-- Keep secrets in the CI secret store, scoped to the jobs that need them. Never echo them or pass them to builds from forks. Which triggers expose secrets differs by CI system, so check before adding one.
-- For choosing a rollout strategy, or setting up health checks or rollback, see [Rollouts and rollback](references/rollouts-and-rollback.md).
+| Rule | What to do and why |
+|---|---|
+| Build the artifact once | Promote the same artifact through every environment. Rebuilding means production runs something that was never tested. |
+| Make builds repeatable | Pin tool and action versions, and cache dependencies by lockfile hash. |
+| Treat a flaky test as a failed build | Fix it or quarantine it with a ticket. Retrying until green hides real bugs. |
+| Keep every deploy reversible | Tag releases with a version and keep the previous artifact. Confirm what a rollback restores on this platform. |
+| Roll out in stages | Use a canary or percentage rollout, with an automatic rollback on failing health checks. |
+| Limit who can read secrets | Keep them in the CI secret store, scoped to the jobs that need them. Never echo them. |
+| Keep secrets away from fork builds | Never pass secrets to them. Which triggers expose secrets differs by CI system, so check before adding one. |
+
+For choosing a rollout strategy, or setting up health checks or rollback, see [Rollouts and rollback](references/rollouts-and-rollback.md).
 
 Example for GitHub Actions and Node.js. Use the project's own CI system, runtime and versions:
 
