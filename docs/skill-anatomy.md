@@ -80,7 +80,7 @@ Under the H1 title, the body has two required sections, then up to three optiona
 |---|---|---|
 | `## Goal` | What a successful result looks like | 1–2 sentences |
 | `## Why` | Why that result matters, and the cost of skipping it | 2–3 sentences |
-| `## <Topic> Techniques` / `Patterns` *(optional)* | Rules and traps for specific scenarios, plus code examples, templates or config | 3–5 bullets, not counting a link to a reference, plus at most one short example |
+| `## <Topic> Techniques` / `Patterns` *(optional)* | Rules and traps for specific scenarios, plus code examples, templates or config | 3–5 bullets, not counting a link to a reference, or a table of rules or scenarios, plus at most one short example |
 | `## Common Rationalizations` *(optional)* | A table of excuses agents use to skip the right approach, each with why it's wrong | 2–4 rows |
 | `## Red Flags` *(optional)* | Observable signs that the skill is being violated; doubles as a review checklist | 3–4 bullets |
 
@@ -88,7 +88,7 @@ Under the H1 title, the body has two required sections, then up to three optiona
 
 Add each one only when it adds something the Goal and Why don't. Leave it out rather than fill it with generic advice. A skill can have any combination of the three.
 
-- **Techniques / Patterns:** name the heading after the topic, such as "Safe Migration Patterns" or "Debugging Techniques". It must end in "Techniques" or "Patterns". Add it when a skill has rules that are non-obvious or costly to miss, or when a concrete example prevents a common mistake. Keep it to rules and examples, never an ordered step-by-step workflow.
+- **Techniques / Patterns:** name the heading after the topic, such as "Safe Migration Patterns" or "Debugging Techniques". It must end in "Techniques" or "Patterns". Add it when a skill has rules that are non-obvious or costly to miss, or when a concrete example prevents a common mistake. Keep it to rules and examples, never an ordered step-by-step workflow. When the rules don't fit in five short bullets, use a table with one rule per row instead of packing several into a long bullet. For rules that always apply, use `Rule | What to do and why` and write each rule as an instruction. Use `Scenario | Recommended action` only when the agent has to pick the row that matches its case.
 - **Common Rationalizations:** add it when agents are likely to talk themselves out of the right approach, such as skipping a reproduction, a test or a rollback. Quote the excuse the way an agent would phrase it.
 - **Red Flags:** add it when violations can be seen in a diff, log or behavior. Each bullet should be something a reviewer can check.
 
