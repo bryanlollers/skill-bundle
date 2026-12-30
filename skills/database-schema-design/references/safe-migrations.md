@@ -33,7 +33,7 @@ ALTER TABLE users DROP COLUMN name;
 - **Backfilling too early.** An old instance can still write only the old column, leaving rows that are missing or out of date. Start after the last one is gone.
 - **One large update.** It can hold locks on every changed row until it commits. If the migration tool wraps each file in a transaction, a loop inside it doesn't help: run the backfill as a separate script or job.
 - **Batches that can't resume.** Walk the primary key and record the last finished range, so a stopped backfill can continue. Pause between batches if replicas fall behind.
-- **Requiring the new column too early.** Add its constraints after the backfill, or writes from older code will fail. Checking existing rows can lock or scan the whole table, so see whether the database can add the constraint first and validate it separately.
+- **Requiring the new column too early.** Add its constraints after the backfill, or writes from older code will fail. Checking existing rows can lock or scan the whole table, so see whether the database can add the constraint first and validate it later. Use a separate transaction for each: if both share one, the strong lock from adding it is held for the whole scan. With a tool that wraps each file in a transaction, that means separate files.
 - **Leftovers from a failed online index build.** Some databases keep an unusable index under the same name. Check the index is valid before relying on it or retrying.
 
 ## Stack-specific considerations

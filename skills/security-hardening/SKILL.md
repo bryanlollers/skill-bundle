@@ -1,6 +1,6 @@
 ---
 name: security-hardening
-description: "Finds and fixes common security vulnerabilities (OWASP Top 10) in application code and configuration. Use when handling user input, authentication, authorization, file uploads, or secrets, or when the user asks for a security review or mentions OWASP, CVEs, or pentest findings."
+description: "Finds and fixes common security vulnerabilities (OWASP Top 10) in application code and configuration. Use when handling user input, authentication, sessions, authorization, file uploads, or secrets, when a framework upgrade affects sign-in, or when the user asks for a security review or mentions OWASP, CVEs, or pentest findings."
 ---
 
 # Security Hardening

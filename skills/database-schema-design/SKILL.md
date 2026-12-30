@@ -13,10 +13,11 @@ Schema mistakes spread to every layer and are painful to fix once there's produc
 
 ## Safe Migration Patterns
 - Make schema changes backward compatible: expand, migrate the data, then contract. Old and new code must both run during a deploy. Never edit a migration that has already run in any shared environment. Add a new one.
-- Avoid long locks on large tables. Backfill in batches, committing after each one, and build indexes with the database's online option, such as `CREATE INDEX CONCURRENTLY` in PostgreSQL.
+- Avoid long locks on large tables. Backfill in batches, committing after each one, and build indexes with the database's online option, such as `CREATE INDEX CONCURRENTLY` in PostgreSQL. Then check that the index is valid: a failed build can leave an unusable one, which 'if not exists' hides.
+- A lock lasts until its transaction ends. Never put a brief strong lock and a long scan in one transaction: add an unvalidated constraint in one migration and validate it in the next.
 - Check new indexes with EXPLAIN, and test migrations on production-sized data.
-- Locking and rollback behavior depend on the deployed database version. Confirm both rather than assume, and state anything you couldn't verify.
-- For a live column rename, type change or staged backfill, see [Safe migrations](references/safe-migrations.md).
+- Supported features, locking and rollback depend on the deployed database version. Look it up in the project's deployment files, not the local setup, and answer for that version. State any conflict or anything you couldn't verify.
+- Only for a rename, type change or backfill of a column already in use, see [Safe migrations](references/safe-migrations.md). New tables and indexes don't need it.
 
 ## Common Rationalizations
 | Rationalization | Reality |
