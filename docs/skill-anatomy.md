@@ -80,7 +80,7 @@ Under the H1 title, the body has two required sections, then up to three optiona
 |---|---|---|
 | `## Goal` | What a successful result looks like | 1–2 sentences |
 | `## Why` | Why that result matters, and the cost of skipping it | 2–3 sentences |
-| `## <Topic> Techniques` / `Patterns` *(optional)* | Rules and traps for specific scenarios, plus code examples, templates or config | 3–5 bullets, not counting a link to a reference, or a table of rules or scenarios, plus at most one short example |
+| `## <Topic> Techniques` / `Patterns` *(optional)* | Rules and traps for specific scenarios, plus code examples, templates or config | 3–5 bullets, not counting a link to a reference, or a table of rules or scenarios, plus at most one short example. As a last resort, 3–5 `###` subsections with at most one short example each |
 | `## Common Rationalizations` *(optional)* | A table of excuses agents use to skip the right approach, each with why it's wrong | 2–4 rows |
 | `## Red Flags` *(optional)* | Observable signs that the skill is being violated; doubles as a review checklist | 3–4 bullets |
 
@@ -88,7 +88,7 @@ Under the H1 title, the body has two required sections, then up to three optiona
 
 Add each one only when it adds something the Goal and Why don't. Leave it out rather than fill it with generic advice. A skill can have any combination of the three.
 
-- **Techniques / Patterns:** name the heading after the topic, such as "Safe Migration Patterns" or "Debugging Techniques". It must end in "Techniques" or "Patterns". Add it when a skill has rules that are non-obvious or costly to miss, or when a concrete example prevents a common mistake. Keep it to rules and examples, never an ordered step-by-step workflow. When the rules don't fit in five short bullets, use a table with one rule per row instead of packing several into a long bullet. For rules that always apply, use `Rule | What to do and why` and write each rule as an instruction. Use `Scenario | Recommended action` only when the agent has to pick the row that matches its case.
+- **Techniques / Patterns:** name the heading after the topic, such as "Safe Migration Patterns" or "Debugging Techniques". It must end in "Techniques" or "Patterns". Add it when a skill has rules that are non-obvious or costly to miss, or when a concrete example prevents a common mistake. Keep it to rules and examples, never an ordered step-by-step workflow. When the rules don't fit in five short bullets, use a table with one rule per row instead of packing several into a long bullet. For rules that always apply, use `Rule | What to do and why` and write each rule as an instruction. Use `Scenario | Recommended action` only when the agent has to pick the row that matches its case. Use `###` subsections only when both are true: the rules are overloaded as bullets, and a table doesn't fit because they need their own example, code block or table. Give each subsection one rule, and name it with an instruction, such as "Remove the cause".
 - **Common Rationalizations:** add it when agents are likely to talk themselves out of the right approach, such as skipping a reproduction, a test or a rollback. Quote the excuse the way an agent would phrase it.
 - **Red Flags:** add it when violations can be seen in a diff, log or behavior. Each bullet should be something a reviewer can check.
 
@@ -191,7 +191,7 @@ To place a new skill, ask in which phase it is used most. A skill can still load
 
 - [ ] The folder is `skills/<kebab-name>/SKILL.md`, and `name` matches the folder name.
 - [ ] The `description` is quoted, has no double quotes inside, starts with what the skill does in the third person, includes a "Use when…" clause, doesn't summarize the workflow, and is at most 1024 characters.
-- [ ] The body has `## Goal` and `## Why`. Any optional sections (`## <Topic> Techniques`/`Patterns`, `## Common Rationalizations`, `## Red Flags`) come in that order and only where they add real value.
+- [ ] The body has `## Goal` and `## Why`. Any optional sections (`## <Topic> Techniques`/`Patterns`, `## Common Rationalizations`, `## Red Flags`) come in that order and only where they add real value. Any `###` subsections are in Techniques/Patterns, and only because neither bullets nor a table fit.
 - [ ] Running `grep -c "^## " skills/<name>/SKILL.md` prints a number from `2` to `5`.
 - [ ] Any file in `references/` is linked from `SKILL.md` beside a cue that names its scenario, and the link works from the installed skill folder.
 - [ ] No reference needs another reference, a specific agent or a particular tool, and the safety rules still hold if every reference is skipped.
