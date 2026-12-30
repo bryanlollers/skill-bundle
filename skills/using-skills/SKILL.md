@@ -12,10 +12,10 @@ Pick the one to three skills that best fit the current request, load them, and w
 Skills only help when the right one is loaded. Native discovery relies on matching descriptions and can miss ambiguous requests, and some agents can't discover skills at all. One index of every skill makes choosing a skill reliable and keeps agents from guessing or inventing skill names.
 
 ## How to route
-1. Name the request's main concern, then find the rows in the **Skill index** whose cues match it.
+1. Name the request's main concern. If the request is in everyday language, put it in engineering terms first, for example "two people grabbed the same slot" is a race condition. If it could mean several things, start with `requirements-clarification`. Then find the rows in the **Skill index** whose cues match it.
 2. Go through the lifecycle phases in order (**Plan → Design → Build → Verify → Ship → Maintain**), but only the ones the request needs. A bug fix can start at Verify with `debugging`, and a Dockerfile tweak needs only Build.
 3. A skill's phase is where it is used most, not the only place it can load. Pick any skill whose cues match, whatever the current phase, for example `security-hardening` during a code review in Verify.
-4. Load each chosen skill before you answer or change anything, including for questions, investigations and plans. The index only helps you choose and holds no guidance itself. To load a skill, use the agent's built-in skill loading if it has one, otherwise read `<name>/SKILL.md` in the folder next to this skill (the index links are relative to this file) with a file-read tool. Read the skill before deciding on its references, and open one only when its cue matches the task.
+4. Load each chosen skill before you answer or change anything, including for questions, reviews, investigations and plans, even when the task looks simple. The index only helps you choose and holds no guidance itself. To load a skill, use the agent's built-in skill loading if it has one, otherwise read `<name>/SKILL.md` in the folder next to this skill (the index links are relative to this file) with a file-read tool. Read the skill before deciding on its references, and open one only when its cue matches the task.
 5. Load at most three skills per phase, the most specific first.
 6. If nothing in the index fits, go ahead without a skill and tell the user that no skill applied.
 7. Only use skill names from the index. Never invent one.
@@ -23,7 +23,7 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 ## Skill index
 | Phase | Skill | Pick when |
 |---|---|---|
-| Plan | [requirements-clarification](../requirements-clarification/SKILL.md) | Vague requests, user stories, acceptance criteria |
+| Plan | [requirements-clarification](../requirements-clarification/SKILL.md) | Vague requests, ideas in everyday language, 'I'm not technical', user stories, acceptance criteria |
 | Plan | [task-breakdown](../task-breakdown/SKILL.md) | Splitting work into tickets, estimates, implementation plans |
 | Plan | [codebase-onboarding](../codebase-onboarding/SKILL.md) | Unfamiliar repo, 'where is X implemented', learning conventions |
 | Design | [system-design](../system-design/SKILL.md) | Architecture, design docs, scaling a service |
@@ -37,12 +37,15 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 | Build | [security-hardening](../security-hardening/SKILL.md) | Input handling, auth, sign-in sessions and cookies (also after a framework upgrade), secrets, OWASP, CVEs |
 | Build | [accessibility](../accessibility/SKILL.md) | WCAG, ARIA, keyboard navigation, screen readers, contrast |
 | Build | [error-handling](../error-handling/SKILL.md) | Exceptions, try/catch, retries, timeouts, error messages |
+| Build | [concurrency-control](../concurrency-control/SKILL.md) | Race conditions, double booking, overselling, lost updates, locks, isolation levels |
+| Build | [background-jobs](../background-jobs/SKILL.md) | Queues, workers, cron jobs, jobs that run twice or get lost, dead-letter queues |
 | Build | [configuration-management](../configuration-management/SKILL.md) | Settings, env vars, .env files, feature flags |
 | Build | [internationalization](../internationalization/SKILL.md) | Translations, locales, date and number formats, right-to-left |
 | Build | [data-privacy](../data-privacy/SKILL.md) | PII, GDPR, consent, retention, deletion requests |
 | Build | [infrastructure-as-code](../infrastructure-as-code/SKILL.md) | Terraform, cloud resources, IAM, infrastructure drift |
+| Verify | [verification-before-completion](../verification-before-completion/SKILL.md) | 'Is this done?', 'ready to ship?', evidence that requirements are met |
 | Verify | [writing-tests](../writing-tests/SKILL.md) | Adding tests, coverage, regression test for a fix |
-| Verify | [code-review](../code-review/SKILL.md) | Reviewing a diff or PR, "check this code" |
+| Verify | [code-review](../code-review/SKILL.md) | Reviewing a diff, patch or PR, "review this", "check this code" |
 | Verify | [ai-code-cleanup](../ai-code-cleanup/SKILL.md) | 'AI slop', 'unslop', tidying generated code, over-commented or padded code |
 | Verify | [debugging](../debugging/SKILL.md) | Crash, wrong result, failing test, stack trace |
 | Verify | [mistake-prevention](../mistake-prevention/SKILL.md) | User corrections, repeated mistakes, 'don't let this happen again' |

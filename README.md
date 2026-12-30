@@ -11,10 +11,12 @@ Copy the whole folders from `skills/`, including any `references/` inside them, 
 
 ## Skills
 
+For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/skill-flow.md). For what the phases mean and why the bundle uses them, see [docs/lifecycle-phases.md](docs/lifecycle-phases.md).
+
 | Phase | Skill | Purpose |
 |---|---|---|
 | Meta | [using-skills](skills/using-skills/SKILL.md) | Sends agents to the right skill when it's unclear which one applies, or when the harness can't discover skills on its own |
-| Plan | [requirements-clarification](skills/requirements-clarification/SKILL.md) | Turn vague requests into acceptance criteria |
+| Plan | [requirements-clarification](skills/requirements-clarification/SKILL.md) | Turn vague requests and plain-language ideas into acceptance criteria |
 | Plan | [task-breakdown](skills/task-breakdown/SKILL.md) | Split work into small tasks that ship on their own, with estimates |
 | Plan | [codebase-onboarding](skills/codebase-onboarding/SKILL.md) | Understand an unfamiliar codebase before changing it |
 | Design | [system-design](skills/system-design/SKILL.md) | Scalable, reliable architectures with the trade-offs spelled out |
@@ -28,10 +30,13 @@ Copy the whole folders from `skills/`, including any `references/` inside them, 
 | Build | [security-hardening](skills/security-hardening/SKILL.md) | Fix OWASP Top 10 vulnerabilities and handle secrets safely |
 | Build | [accessibility](skills/accessibility/SKILL.md) | Usable with keyboard, screen reader and zoom, meeting WCAG 2.2 AA |
 | Build | [error-handling](skills/error-handling/SKILL.md) | Recover from failures or report them clearly, with safe retries and timeouts |
+| Build | [concurrency-control](skills/concurrency-control/SKILL.md) | Keep data correct when requests overlap |
+| Build | [background-jobs](skills/background-jobs/SKILL.md) | Workers and scheduled jobs that survive duplicates, crashes and replays |
 | Build | [configuration-management](skills/configuration-management/SKILL.md) | Validated config and feature flags kept out of code |
 | Build | [internationalization](skills/internationalization/SKILL.md) | UI text, dates and layouts that work in any language |
 | Build | [data-privacy](skills/data-privacy/SKILL.md) | Collect, protect, retain and delete personal data properly |
 | Build | [infrastructure-as-code](skills/infrastructure-as-code/SKILL.md) | Reviewed, repeatable cloud infrastructure |
+| Verify | [verification-before-completion](skills/verification-before-completion/SKILL.md) | Check finished work against its acceptance criteria, with evidence |
 | Verify | [writing-tests](skills/writing-tests/SKILL.md) | Fast, reliable tests that cover edge cases |
 | Verify | [code-review](skills/code-review/SKILL.md) | Find bugs and security issues in a diff, ranked by severity with fixes |
 | Verify | [ai-code-cleanup](skills/ai-code-cleanup/SKILL.md) | Strip the padding and invented APIs from AI-generated code |

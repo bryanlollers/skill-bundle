@@ -164,14 +164,16 @@ No other skill may add sections beyond those listed in the body table.
 
 ## Lifecycle phases
 
+For what the phases are and why the bundle uses them, see [`lifecycle-phases.md`](lifecycle-phases.md).
+
 Every skill belongs to exactly one phase: the one where it is used most. The phase is recorded in the `using-skills` **Skill index** and the README, not in frontmatter.
 
 | Phase | Covers | Skills |
 |---|---|---|
 | Plan | Deciding what to build and splitting it into work items | requirements-clarification, task-breakdown, codebase-onboarding |
 | Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, ui-design |
-| Build | Implementing the change | component-design, frontend-state-management, refactoring, containerization, security-hardening, accessibility, error-handling, configuration-management, internationalization, data-privacy, infrastructure-as-code |
-| Verify | Showing the change works and finding defects | writing-tests, code-review, ai-code-cleanup, debugging, mistake-prevention |
+| Build | Implementing the change | component-design, frontend-state-management, refactoring, containerization, security-hardening, accessibility, error-handling, concurrency-control, background-jobs, configuration-management, internationalization, data-privacy, infrastructure-as-code |
+| Verify | Showing the change works and finding defects | verification-before-completion, writing-tests, code-review, ai-code-cleanup, debugging, mistake-prevention |
 | Ship | Delivering the change to users | git-workflow, ci-cd-pipeline, release-management, documentation |
 | Maintain | Keeping the system healthy after release: monitoring, incidents, upkeep | observability, incident-response, dependency-management, performance-optimization |
 
