@@ -171,11 +171,11 @@ Every skill belongs to exactly one phase: the one where it is used most. The pha
 | Phase | Covers | Skills |
 |---|---|---|
 | Plan | Deciding what to build and splitting it into work items | requirements-clarification, task-breakdown, codebase-onboarding |
-| Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, ui-design |
-| Build | Implementing the change | component-design, frontend-state-management, refactoring, containerization, security-hardening, accessibility, error-handling, concurrency-control, background-jobs, configuration-management, internationalization, data-privacy, infrastructure-as-code |
+| Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, caching-strategy, ui-design |
+| Build | Implementing the change | component-design, frontend-state-management, refactoring, containerization, security-hardening, accessibility, error-handling, concurrency-control, background-jobs, external-api-integration, configuration-management, internationalization, data-privacy, infrastructure-as-code |
 | Verify | Showing the change works and finding defects | verification-before-completion, writing-tests, code-review, ai-code-cleanup, debugging, mistake-prevention |
 | Ship | Delivering the change to users | git-workflow, ci-cd-pipeline, release-management, documentation |
-| Maintain | Keeping the system healthy after release: monitoring, incidents, upkeep | observability, incident-response, dependency-management, performance-optimization |
+| Maintain | Keeping the system healthy after release: monitoring, incidents, upkeep | observability, incident-response, disaster-recovery, dependency-management, performance-optimization |
 
 Phases are a guide, not gates. Agents go through them in order and skip any phase a request doesn't need. A bug fix can start at Verify.
 

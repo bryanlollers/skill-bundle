@@ -22,6 +22,7 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Design | [system-design](skills/system-design/SKILL.md) | Scalable, reliable architectures with the trade-offs spelled out |
 | Design | [api-design](skills/api-design/SKILL.md) | Consistent REST and RPC APIs that can be versioned |
 | Design | [database-schema-design](skills/database-schema-design/SKILL.md) | Schemas, indexes and safe migrations |
+| Design | [caching-strategy](skills/caching-strategy/SKILL.md) | Caches that keep users' data separate, fresh enough and safe to miss |
 | Design | [ui-design](skills/ui-design/SKILL.md) | Consistent, responsive visuals built on design tokens |
 | Build | [component-design](skills/component-design/SKILL.md) | Reusable components with small APIs that handle every state |
 | Build | [frontend-state-management](skills/frontend-state-management/SKILL.md) | Where UI state should live, and how to keep rendering fast |
@@ -32,12 +33,13 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Build | [error-handling](skills/error-handling/SKILL.md) | Recover from failures or report them clearly, with safe retries and timeouts |
 | Build | [concurrency-control](skills/concurrency-control/SKILL.md) | Keep data correct when requests overlap |
 | Build | [background-jobs](skills/background-jobs/SKILL.md) | Workers and scheduled jobs that survive duplicates, crashes and replays |
+| Build | [external-api-integration](skills/external-api-integration/SKILL.md) | Third-party syncs and webhooks that are complete, verified and resumable |
 | Build | [configuration-management](skills/configuration-management/SKILL.md) | Validated config and feature flags kept out of code |
 | Build | [internationalization](skills/internationalization/SKILL.md) | UI text, dates and layouts that work in any language |
 | Build | [data-privacy](skills/data-privacy/SKILL.md) | Collect, protect, retain and delete personal data properly |
 | Build | [infrastructure-as-code](skills/infrastructure-as-code/SKILL.md) | Reviewed, repeatable cloud infrastructure |
 | Verify | [verification-before-completion](skills/verification-before-completion/SKILL.md) | Check finished work against its acceptance criteria, with evidence |
-| Verify | [writing-tests](skills/writing-tests/SKILL.md) | Fast, reliable tests that cover edge cases |
+| Verify | [writing-tests](skills/writing-tests/SKILL.md) | Fast, reliable tests that cover edge cases, and test plans based on risk |
 | Verify | [code-review](skills/code-review/SKILL.md) | Find bugs and security issues in a diff, ranked by severity with fixes |
 | Verify | [ai-code-cleanup](skills/ai-code-cleanup/SKILL.md) | Strip the padding and invented APIs from AI-generated code |
 | Verify | [debugging](skills/debugging/SKILL.md) | Reproduce a bug and fix its root cause |
@@ -48,6 +50,7 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Ship | [documentation](skills/documentation/SKILL.md) | READMEs, docstrings and decision records |
 | Maintain | [observability](skills/observability/SKILL.md) | Logs, metrics, traces and alerts that are worth acting on |
 | Maintain | [incident-response](skills/incident-response/SKILL.md) | Fix the outage first, then write a blameless postmortem |
+| Maintain | [disaster-recovery](skills/disaster-recovery/SKILL.md) | Agree on downtime and data loss limits, then prove them with a restore drill |
 | Maintain | [dependency-management](skills/dependency-management/SKILL.md) | Keep dependencies pinned, current, minimal and safe |
 | Maintain | [performance-optimization](skills/performance-optimization/SKILL.md) | Profile first, then fix what's actually slow |
 

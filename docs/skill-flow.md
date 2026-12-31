@@ -27,6 +27,9 @@ User request
 | "Add a timeout to this API call." | `error-handling` | The call isn't in a queue or worker, so not `background-jobs`. |
 | "Add a new table for coupons." | `database-schema-design` | No reference needed: safe migrations covers columns already in use. |
 | "Prod is down!" | `incident-response` | Restoring service comes before finding the root cause with `debugging`. |
+| "Sync orders from a provider." | `external-api-integration` | It covers the whole sync, not the failure of one call, so not `error-handling`. |
+| "Can we cache account dashboards?" | `caching-strategy` | The cache is on the server, so not `frontend-state-management`. |
+| "Can we recover after losing the primary database?" | `disaster-recovery` | Nothing is down yet, so not `incident-response`. |
 
 ## Multi-skill requests
 

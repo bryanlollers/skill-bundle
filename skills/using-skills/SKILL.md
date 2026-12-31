@@ -29,6 +29,7 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 | Design | [system-design](../system-design/SKILL.md) | Architecture, design docs, scaling a service |
 | Design | [api-design](../api-design/SKILL.md) | New or changed endpoints, OpenAPI, error formats, versioning |
 | Design | [database-schema-design](../database-schema-design/SKILL.md) | Tables, indexes, slow queries, migrations, data integrity, what a database version supports |
+| Design | [caching-strategy](../caching-strategy/SKILL.md) | 'Can we cache this?', Redis, CDN, TTLs, invalidation, stale or leaked cached data on the server |
 | Design | [ui-design](../ui-design/SKILL.md) | Layout, styling, CSS, responsive design, "make it look better" |
 | Build | [component-design](../component-design/SKILL.md) | Reusable components, props APIs, forms, Storybook |
 | Build | [frontend-state-management](../frontend-state-management/SKILL.md) | Where state lives, re-renders, stores, stale UI data |
@@ -39,12 +40,13 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 | Build | [error-handling](../error-handling/SKILL.md) | Exceptions, try/catch, retries, timeouts, error messages |
 | Build | [concurrency-control](../concurrency-control/SKILL.md) | Race conditions, double booking, overselling, lost updates, locks, isolation levels |
 | Build | [background-jobs](../background-jobs/SKILL.md) | Queues, workers, cron jobs, jobs that run twice or get lost, dead-letter queues |
+| Build | [external-api-integration](../external-api-integration/SKILL.md) | Syncing with a provider, incoming webhooks, pagination, rate limits, quotas, missing synced records |
 | Build | [configuration-management](../configuration-management/SKILL.md) | Settings, env vars, .env files, feature flags |
 | Build | [internationalization](../internationalization/SKILL.md) | Translations, locales, date and number formats, right-to-left |
 | Build | [data-privacy](../data-privacy/SKILL.md) | PII, GDPR, consent, retention, deletion requests |
 | Build | [infrastructure-as-code](../infrastructure-as-code/SKILL.md) | Terraform, cloud resources, IAM, infrastructure drift |
 | Verify | [verification-before-completion](../verification-before-completion/SKILL.md) | 'Is this done?', 'ready to ship?', evidence that requirements are met |
-| Verify | [writing-tests](../writing-tests/SKILL.md) | Adding tests, coverage, regression test for a fix |
+| Verify | [writing-tests](../writing-tests/SKILL.md) | Adding tests, coverage, regression test for a fix, 'what should we test', test plan |
 | Verify | [code-review](../code-review/SKILL.md) | Reviewing a diff, patch or PR, "review this", "check this code" |
 | Verify | [ai-code-cleanup](../ai-code-cleanup/SKILL.md) | 'AI slop', 'unslop', tidying generated code, over-commented or padded code |
 | Verify | [debugging](../debugging/SKILL.md) | Crash, wrong result, failing test, stack trace |
@@ -55,5 +57,6 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 | Ship | [documentation](../documentation/SKILL.md) | READMEs, docstrings, guides, ADRs |
 | Maintain | [observability](../observability/SKILL.md) | Logging, metrics, tracing, SLOs, alerts |
 | Maintain | [incident-response](../incident-response/SKILL.md) | Production outage, pages, postmortems |
+| Maintain | [disaster-recovery](../disaster-recovery/SKILL.md) | Backups, restore drills, failover plans, RPO/RTO, 'can we recover if we lose the database?' |
 | Maintain | [dependency-management](../dependency-management/SKILL.md) | Adding, upgrading, or removing packages, lockfiles |
 | Maintain | [performance-optimization](../performance-optimization/SKILL.md) | Slow code, latency, memory or CPU use, profiling, load testing |
