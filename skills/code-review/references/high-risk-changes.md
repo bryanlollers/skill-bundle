@@ -17,21 +17,21 @@ Extra checks and example findings for changes to payments, permissions, stored d
 
 ## Example findings
 
-A race:
+A race, with no prefix because it is a required change:
 
-**[high] Coupon can be used more often than its limit** — `coupons.py:31`
+**Coupon can be used more often than its limit** — `coupons.py:31`
 Failure: with one use left, two simultaneous checkouts both read the old count and both pass.
 Fix: update in one statement with `WHERE uses < max_uses`, and reject when no row changed.
 
 A missing access check:
 
-**[critical] Any signed-in user can read any invoice** — `routes/invoices.js:12`
+**Critical: Any signed-in user can read any invoice** — `routes/invoices.js:12`
 Failure: a user changes the ID in the URL and gets another customer's invoice.
 Fix: look it up by both ID and the signed-in user's account, and return 404 when nothing matches.
 
 A maintainability problem, with a cost instead of a failure:
 
-**[medium] Refund limit is now defined in three places** — `refunds/admin.py:22`
+**Consider: Refund limit is now defined in three places** — `refunds/admin.py:22`
 Cost: the next change to the limit must be made in all three, and missing one lets refunds through.
 Fix: call the existing `refund_limit()` helper.
 

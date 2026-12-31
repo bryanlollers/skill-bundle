@@ -13,12 +13,13 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 
 ## How to route
 1. Name the request's main concern. If the request is in everyday language, put it in engineering terms first, for example "two people grabbed the same slot" is a race condition. If it could mean several things, start with `requirements-clarification`. Then find the rows in the **Skill index** whose cues match it.
-2. Go through the lifecycle phases in order (**Plan → Design → Build → Verify → Ship → Maintain**), but only the ones the request needs. A bug fix can start at Verify with `debugging`, and a Dockerfile tweak needs only Build.
-3. A skill's phase is where it is used most, not the only place it can load. Pick any skill whose cues match, whatever the current phase, for example `security-hardening` during a code review in Verify.
-4. Load each chosen skill before you answer or change anything, including for questions, reviews, investigations and plans, even when the task looks simple. The index only helps you choose and holds no guidance itself. To load a skill, use the agent's built-in skill loading if it has one, otherwise read `<name>/SKILL.md` in the folder next to this skill (the index links are relative to this file) with a file-read tool. Read the skill before deciding on its references, and open one only when its cue matches the task.
-5. Load at most three skills per phase, the most specific first.
-6. If nothing in the index fits, go ahead without a skill and tell the user that no skill applied.
-7. Only use skill names from the index. Never invent one.
+2. Check for a second concern inside the task. Adding a package, handling personal data or changing production records each needs its own skill, even when it is one small step of something else. For example, adding PDF export with a new library needs `dependency-management` as well as the skill for the feature.
+3. Go through the lifecycle phases in order (**Plan → Design → Build → Verify → Ship → Maintain**), but only the ones the request needs. A bug fix can start at Verify with `debugging`, and a Dockerfile tweak needs only Build.
+4. A skill's phase is where it is used most, not the only place it can load. Pick any skill whose cues match, whatever the current phase, for example `security-hardening` during a code review in Verify.
+5. Load each chosen skill before you answer or change anything, including for questions, reviews, investigations and plans, even when the task looks simple. The index only helps you choose and holds no guidance itself, so reading it doesn't count as using a skill. Already knowing the answer, being in a hurry, or seeing the task as routine is no reason to skip a match: the skill holds checks that are easy to miss. To load a skill, use the agent's built-in skill loading if it has one, otherwise read `<name>/SKILL.md` in the folder next to this skill (the index links are relative to this file) with a file-read tool. Read the skill before deciding on its references, and open one only when its cue matches the task.
+6. Load at most three skills per phase, the most specific first.
+7. If nothing in the index fits, go ahead without a skill and tell the user that no skill applied.
+8. Only use skill names from the index. Never invent one.
 
 ## Skill index
 | Phase | Skill | Pick when |
@@ -28,14 +29,14 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 | Plan | [codebase-onboarding](../codebase-onboarding/SKILL.md) | Unfamiliar repo, 'where is X implemented', learning conventions |
 | Design | [system-design](../system-design/SKILL.md) | Architecture, design docs, scaling a service |
 | Design | [api-design](../api-design/SKILL.md) | New or changed endpoints, OpenAPI, error formats, versioning |
-| Design | [database-schema-design](../database-schema-design/SKILL.md) | Tables, indexes, slow queries, migrations, data integrity, what a database version supports |
+| Design | [database-schema-design](../database-schema-design/SKILL.md) | Tables, indexes, slow queries, migrations, data integrity, one-off production data fixes and deletes, what a database version supports |
 | Design | [caching-strategy](../caching-strategy/SKILL.md) | 'Can we cache this?', Redis, CDN, TTLs, invalidation, stale or leaked cached data on the server |
 | Design | [ui-design](../ui-design/SKILL.md) | Layout, styling, CSS, responsive design, "make it look better" |
 | Build | [component-design](../component-design/SKILL.md) | Reusable components, props APIs, forms, Storybook |
 | Build | [frontend-state-management](../frontend-state-management/SKILL.md) | Where state lives, re-renders, stores, stale UI data |
 | Build | [refactoring](../refactoring/SKILL.md) | Cleaning up or restructuring code without changing behavior |
 | Build | [containerization](../containerization/SKILL.md) | Dockerfiles, compose files, image size, containers |
-| Build | [security-hardening](../security-hardening/SKILL.md) | Input handling, auth, sign-in sessions and cookies (also after a framework upgrade), secrets, OWASP, CVEs |
+| Build | [security-hardening](../security-hardening/SKILL.md) | Security review, input handling, file uploads, auth, sign-in sessions and cookies (also after a framework upgrade), secrets, OWASP, CVEs |
 | Build | [accessibility](../accessibility/SKILL.md) | WCAG, ARIA, keyboard navigation, screen readers, contrast |
 | Build | [error-handling](../error-handling/SKILL.md) | Exceptions, try/catch, retries, timeouts, error messages |
 | Build | [concurrency-control](../concurrency-control/SKILL.md) | Race conditions, double booking, overselling, lost updates, locks, isolation levels |
@@ -43,7 +44,7 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 | Build | [external-api-integration](../external-api-integration/SKILL.md) | Syncing with a provider, incoming webhooks, pagination, rate limits, quotas, missing synced records |
 | Build | [configuration-management](../configuration-management/SKILL.md) | Settings, env vars, .env files, feature flags |
 | Build | [internationalization](../internationalization/SKILL.md) | Translations, locales, date and number formats, right-to-left |
-| Build | [data-privacy](../data-privacy/SKILL.md) | PII, GDPR, consent, retention, deletion requests |
+| Build | [data-privacy](../data-privacy/SKILL.md) | PII, GDPR, consent, retention, export and deletion requests |
 | Build | [infrastructure-as-code](../infrastructure-as-code/SKILL.md) | Terraform, cloud resources, IAM, infrastructure drift |
 | Verify | [verification-before-completion](../verification-before-completion/SKILL.md) | 'Is this done?', 'ready to ship?', evidence that requirements are met |
 | Verify | [writing-tests](../writing-tests/SKILL.md) | Adding tests, coverage, regression test for a fix, 'what should we test', test plan |
@@ -56,7 +57,7 @@ Skills only help when the right one is loaded. Native discovery relies on matchi
 | Ship | [release-management](../release-management/SKILL.md) | Version bumps, semver, changelogs, release notes, deprecations |
 | Ship | [documentation](../documentation/SKILL.md) | READMEs, docstrings, guides, ADRs |
 | Maintain | [observability](../observability/SKILL.md) | Logging, metrics, tracing, SLOs, alerts |
-| Maintain | [incident-response](../incident-response/SKILL.md) | Production outage, pages, postmortems |
+| Maintain | [incident-response](../incident-response/SKILL.md) | Production outage, pages, leaked credentials, suspected intrusion, postmortems |
 | Maintain | [disaster-recovery](../disaster-recovery/SKILL.md) | Backups, restore drills, failover plans, RPO/RTO, 'can we recover if we lose the database?' |
-| Maintain | [dependency-management](../dependency-management/SKILL.md) | Adding, upgrading, or removing packages, lockfiles |
+| Maintain | [dependency-management](../dependency-management/SKILL.md) | Adding, upgrading, or removing packages, including any changed line in a package list such as `requirements.txt` or `package.json` within another task, lockfiles, vulnerable packages |
 | Maintain | [performance-optimization](../performance-optimization/SKILL.md) | Slow code, latency, memory or CPU use, profiling, load testing |

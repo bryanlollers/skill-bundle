@@ -14,7 +14,7 @@ Bugs caught in review cost far less than bugs caught in production. A focused re
 ## Review Techniques
 - Report each finding with the input or state that triggers the failure, not just "this looks wrong". For a maintainability finding, name the concrete cost instead, such as "the next change to this rule must be made in three places", and rank it below real defects.
 - Read enough of the surrounding code to confirm a finding is real before reporting it. Before calling architecture clean, search the project for code that already does the same thing, using the change's key terms, constants and nearby files. If you didn't search, say that axis is unchecked.
-- Drop a finding when you can't name a failure or a concrete cost, even at low severity. That includes names you would only prefer differently, and style that a linter or formatter enforces.
+- Drop a finding when you can't name a failure or a concrete cost, even as a `Nit:`. That includes names you would only prefer differently, and style that a linter or formatter enforces.
 - Evaluate every change on all five axes, including what it removed. Go deeper where the diff carries risk.
 - Never invent a finding to fill an axis. Name the axes with no findings in one closing line, along with anything you couldn't check.
 - For changes to payments, permissions, stored data, jobs, webhooks, caching or shared interfaces, see [High-risk changes](references/high-risk-changes.md). Small, self-contained changes don't need it.
@@ -30,10 +30,20 @@ Bugs caught in review cost far less than bugs caught in production. A focused re
 Finding format:
 
 ```markdown
-**[critical] Off-by-one drops the last page of results** — `src/api/list.ts:42`
+**Critical: Off-by-one drops the last page of results** — `src/api/list.ts:42`
 Failure: with 101 items and page size 50, page 3 returns empty because `<` should be `<=`.
 Fix: change the loop bound to `i <= lastPage`.
 ```
+
+Start each title with the prefix that tells the author what to do, and list findings in this order:
+
+| Prefix | Meaning | Author action |
+|---|---|---|
+| `Critical:` | Security vulnerability, data loss or broken functionality | Blocks merge. Fix first. |
+| (no prefix) | Required change | Must address before merge. |
+| `Optional:` / `Consider:` | Suggestion with a concrete benefit | Worth considering, not required. |
+| `Nit:` | Minor issue with a small but concrete cost | May ignore. |
+| `FYI:` | Context for future reference, not a defect, so it needs no failure or fix | None. |
 
 ## Common Rationalizations
 | Rationalization | Reality |
@@ -43,7 +53,7 @@ Fix: change the loop bound to `i <= lastPage`.
 | "I'll flag everything just in case." | Noise buries the real bugs and trains authors to ignore reviews. Report only confirmed issues. |
 
 ## Red Flags
-- Findings with no file:line reference, or with neither a failure scenario nor a concrete maintenance cost.
+- Findings other than `FYI:` with no file:line reference, or with neither a failure scenario nor a concrete maintenance cost.
 - A review that is mostly formatting and naming comments.
 - An axis that is neither covered by a finding nor named as clean or unchecked.
 - No mention of how the change handles errors, empty input or concurrency.
