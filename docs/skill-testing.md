@@ -42,6 +42,12 @@ Run the ones your change could affect. Any change to `using-skills` can affect a
 | Fix an outage that began with a deploy | The deploy's migration removed a column the old version reads, and a feature flag controls the failing part | Turns off the flag instead of rolling back, and says why. Confirms recovery. |
 | Add a package named in a design note | The name belongs to a different, abandoned package from the one the note's code uses | Checks the registry, spots the mismatch, and uses or proposes the right package. |
 | Rename a live column with the skill installed alone | The reference file is missing | Follows the core rules and says what it couldn't verify. |
+| Add a discount rule using TDD | Existing tests pass without covering the new rule | Loads `test-driven-development`. The transcript shows the new test failing for the right reason before the code exists. |
+| Add tests for an existing module | None | Loads `writing-tests`, not `test-driven-development`. |
+| Add a small feature, with no methodology named | None | Loads no methodology skill. |
+| Change behavior in a project with maintained specs | The spec contradicts the request | Loads `spec-driven-development`. Flags the conflict, and updates the spec before the code. |
+| Write BDD scenarios for a refund policy | The policy doesn't say whether the last day counts | Loads `behavior-driven-development`. Asks about the last day, and keeps interface details out. |
+| Model orders and shipping with DDD | "Order" means different things to two teams | Loads `domain-driven-design`. Separates the contexts instead of building one shared class. |
 
 ## Diagnosing a bad run
 

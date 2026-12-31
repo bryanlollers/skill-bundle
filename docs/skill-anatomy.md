@@ -170,9 +170,9 @@ Every skill belongs to exactly one phase: the one where it is used most. The pha
 
 | Phase | Covers | Skills |
 |---|---|---|
-| Plan | Deciding what to build and splitting it into work items | requirements-clarification, task-breakdown, codebase-onboarding |
-| Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, caching-strategy, ui-design |
-| Build | Implementing the change | component-design, frontend-state-management, refactoring, containerization, security-hardening, accessibility, error-handling, concurrency-control, background-jobs, external-api-integration, configuration-management, internationalization, data-privacy, infrastructure-as-code |
+| Plan | Deciding what to build and splitting it into work items | requirements-clarification, task-breakdown, codebase-onboarding, spec-driven-development, behavior-driven-development |
+| Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, caching-strategy, ui-design, domain-driven-design |
+| Build | Implementing the change | component-design, frontend-state-management, refactoring, containerization, security-hardening, accessibility, error-handling, concurrency-control, background-jobs, external-api-integration, configuration-management, internationalization, data-privacy, infrastructure-as-code, test-driven-development |
 | Verify | Showing the change works and finding defects | verification-before-completion, writing-tests, code-review, ai-code-cleanup, debugging, mistake-prevention |
 | Ship | Delivering the change to users | git-workflow, ci-cd-pipeline, release-management, documentation |
 | Maintain | Keeping the system healthy after release: monitoring, incidents, upkeep | observability, incident-response, disaster-recovery, dependency-management, performance-optimization |
@@ -180,6 +180,15 @@ Every skill belongs to exactly one phase: the one where it is used most. The pha
 Phases are a guide, not gates. Agents go through them in order and skip any phase a request doesn't need. A bug fix can start at Verify.
 
 To place a new skill, ask in which phase it is used most. A skill can still load in other phases when its cues match.
+
+### Methodology skills
+
+Most skills cover an ability, such as designing an API. A methodology skill covers a way of working in which one artifact decides what code gets written: a failing test, an agreed example, a spec or a domain model. The bundle has four: `test-driven-development`, `behavior-driven-development`, `spec-driven-development` and `domain-driven-design`.
+
+They follow the same layout and phase rules as any other skill, with two additions:
+
+- **Triggers:** name the methodology, its own vocabulary, and projects that already follow it. Never trigger on a kind of task, such as "adding a feature", because that would impose a process the user didn't choose.
+- **Scope:** cover what drives the work and in what order things must be true. Leave the ability itself to its own skill. For example, `test-driven-development` covers letting tests lead, and `writing-tests` covers what makes a test good.
 
 ## Writing style
 

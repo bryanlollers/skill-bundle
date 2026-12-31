@@ -19,11 +19,14 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Plan | [requirements-clarification](skills/requirements-clarification/SKILL.md) | Turn vague requests and plain-language ideas into acceptance criteria |
 | Plan | [task-breakdown](skills/task-breakdown/SKILL.md) | Split work into small tasks that ship on their own, with estimates |
 | Plan | [codebase-onboarding](skills/codebase-onboarding/SKILL.md) | Understand an unfamiliar codebase before changing it |
+| Plan | [spec-driven-development](skills/spec-driven-development/SKILL.md) | Build from an agreed spec, and keep the two in step |
+| Plan | [behavior-driven-development](skills/behavior-driven-development/SKILL.md) | Agree on examples in business language, and build from them |
 | Design | [system-design](skills/system-design/SKILL.md) | Scalable, reliable architectures with the trade-offs spelled out |
 | Design | [api-design](skills/api-design/SKILL.md) | Consistent REST and RPC APIs that can be versioned |
 | Design | [database-schema-design](skills/database-schema-design/SKILL.md) | Schemas, indexes and safe migrations |
 | Design | [caching-strategy](skills/caching-strategy/SKILL.md) | Caches that keep users' data separate, fresh enough and safe to miss |
 | Design | [ui-design](skills/ui-design/SKILL.md) | Consistent, responsive visuals built on design tokens |
+| Design | [domain-driven-design](skills/domain-driven-design/SKILL.md) | Shape code around the business's language, boundaries and rules |
 | Build | [component-design](skills/component-design/SKILL.md) | Reusable components with small APIs that handle every state |
 | Build | [frontend-state-management](skills/frontend-state-management/SKILL.md) | Where UI state should live, and how to keep rendering fast |
 | Build | [refactoring](skills/refactoring/SKILL.md) | Improve structure in small steps without changing behavior |
@@ -38,6 +41,7 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Build | [internationalization](skills/internationalization/SKILL.md) | UI text, dates and layouts that work in any language |
 | Build | [data-privacy](skills/data-privacy/SKILL.md) | Collect, protect, retain and delete personal data properly |
 | Build | [infrastructure-as-code](skills/infrastructure-as-code/SKILL.md) | Reviewed, repeatable cloud infrastructure |
+| Build | [test-driven-development](skills/test-driven-development/SKILL.md) | Let a failing test drive each new behavior |
 | Verify | [verification-before-completion](skills/verification-before-completion/SKILL.md) | Check finished work against its acceptance criteria, with evidence |
 | Verify | [writing-tests](skills/writing-tests/SKILL.md) | Fast, reliable tests that cover edge cases, and test plans based on risk |
 | Verify | [code-review](skills/code-review/SKILL.md) | Find bugs and security issues in a diff, ranked by severity with fixes |

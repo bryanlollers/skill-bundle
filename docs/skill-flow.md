@@ -26,6 +26,7 @@ User request
 | "Is this ready to ship?" | `verification-before-completion` | It asks for evidence against the requirements, so not `code-review`. |
 | "Add a timeout to this API call." | `error-handling` | The call isn't in a queue or worker, so not `background-jobs`. |
 | "Add a new table for coupons." | `database-schema-design` | No reference needed: safe migrations covers columns already in use. |
+| "Build this price calculator with TDD." | `test-driven-development` | The tests have to drive the code, not only cover it, so not `writing-tests`. |
 | "Prod is down!" | `incident-response` | Restoring service comes before finding the root cause with `debugging`. |
 | "Sync orders from a provider." | `external-api-integration` | It covers the whole sync, not the failure of one call, so not `error-handling`. |
 | "Can we cache account dashboards?" | `caching-strategy` | The cache is on the server, so not `frontend-state-management`. |
@@ -84,6 +85,16 @@ The reference is opened here because the column is already in use.
 | 5 | Verify | `writing-tests`, `code-review` | Covers expired and revoked links, then looks for defects |
 | 6 | Verify | `verification-before-completion` | Matches each criterion from step 1 to current evidence |
 | 7 | Ship | `git-workflow` | Prepares a pull request that's easy to review |
+
+### Build from agreed examples
+> "Let's do the refund policy with BDD, then TDD the code."
+
+| Step | Phase | Skill | What it contributes |
+|---|---|---|---|
+| 1 | Plan | `behavior-driven-development` | Agrees on examples of the policy, including the last allowed day |
+| 2 | Build | `test-driven-development` | Drives the code behind each scenario from failing tests |
+
+The user named both methodologies. Without that, `requirements-clarification` and `writing-tests` would fit instead.
 
 ### Clean up untested code
 > "This function is 400 lines with no tests. Clean it up."
