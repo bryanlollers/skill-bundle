@@ -1,6 +1,6 @@
 ---
 name: frontend-state-management
-description: "Structures frontend components and application state so UIs stay predictable and fast. Use when choosing where state should live (local, lifted, global store, server cache), when components re-render too often or props are drilled deep, or when the user mentions Redux, Zustand, React Query, signals, or stale UI data."
+description: "Decides where frontend state lives and how updates reach the UI. Use when choosing between local, shared, URL, and server-cached state, when components re-render too often or props are passed through many layers, when the UI shows old data after a change, or when the user asks 'where should this state live?', 'do we need a global store?', or 'why doesn't the list update?'."
 ---
 
 # Frontend State Management
@@ -18,6 +18,7 @@ Pick where each piece of state belongs:
 |---|---|
 | Only one component uses it | Keep it in that component. |
 | Siblings need it | Lift it to their closest shared parent, and no higher. |
+| Distant components need it, and passing it down goes through several that don't use it | Use the framework's context or the project's existing store. Add a new store only if neither fits. |
 | It should survive a reload or be shareable, such as filters, tabs or page | Put it in the URL. |
 | It comes from the server | Treat it as a cache, not app state. Use a data-fetching library that handles caching, refetching and invalidation instead of copying responses into a global store. |
 | It can be computed from other state | Derive it during render, or with the framework's computed values. Stored copies go stale. |

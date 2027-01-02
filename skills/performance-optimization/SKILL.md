@@ -1,6 +1,6 @@
 ---
 name: performance-optimization
-description: "Finds and fixes measured performance bottlenecks in latency, throughput, memory, and CPU use. Use when a page, endpoint, query, or job is too slow or uses too much memory or CPU, when the user mentions latency, timeouts, high cloud bills, load testing, capacity, or 'make it faster', or when load tests miss their targets."
+description: "Measures performance bottlenecks and improves latency, throughput, CPU, and memory use. Use when a page, endpoint, report, or job is too slow or uses too much memory or CPU, when load tests miss their targets, when planning or running a load test, or when the user asks 'why is this slow?', 'make it faster', or 'how much traffic can this handle?'."
 ---
 
 # Performance Optimization
@@ -12,7 +12,7 @@ Improve latency, throughput, or resource use where it matters, with measured bef
 Intuition about where code is slow is usually wrong. Optimizing without measuring wastes effort and adds complexity; profiling points to the few hot spots that dominate the cost.
 
 ## Optimization Techniques
-- Measure a baseline under realistic data and load before changing anything.
+- Measure a baseline under realistic data and load before changing anything. If no target is set, propose one and mark it as unconfirmed. If no realistic environment is available, say what you measured on, and don't claim the result holds for production.
 - Optimize only what a profiler shows is hot. Check algorithmic cost, N+1 queries and missing indexes before caching.
 - Keep a change only if the re-measured numbers improve, and report the before/after figures.
 - Load test against a production-like environment with realistic traffic mix and data volume, ramping up until latency or errors break the target. Report p95/p99 latency and error rate, not averages.

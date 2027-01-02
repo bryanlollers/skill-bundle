@@ -1,6 +1,6 @@
 ---
 name: domain-driven-design
-description: "Shapes code around a model of the business domain, its language, and its rules. Use when the user asks for DDD, domain-driven design, 'domain-driven development', or domain modeling, when they mention bounded contexts, aggregates, ubiquitous language, value objects, or context maps, or when changing a project already organized around them."
+description: "Shapes code around a model of the business domain, its language, and its rules. Use when the user asks for DDD, domain-driven design, 'domain-driven development', or domain modeling, when they ask to define bounded contexts, aggregates, value objects, or a ubiquitous language, or when changing a project already organized around them."
 ---
 
 # Domain-Driven Design

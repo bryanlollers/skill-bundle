@@ -1,19 +1,21 @@
 # Skill Flow Examples
 
-Sample requests and the skills an agent would be expected to load for each. They illustrate the routing rules in [`using-skills`](../skills/using-skills/SKILL.md) and aren't recorded test results. To check real behavior, see [`skill-testing.md`](skill-testing.md).
+Sample requests and the skills an agent would be expected to load for each. They illustrate choosing skills by their descriptions, whether the agent does that natively or through [`using-skills`](../skills/using-skills/SKILL.md), and aren't recorded test results. To check real behavior, see [`skill-testing.md`](skill-testing.md).
 
 ## How a flow works
 
 ```
 User request
-  → match its main concern to the skill descriptions, or to the using-skills index
-  → load the best-fitting skill for the first phase the request needs
+  → list the skill descriptions: already in context with native discovery, otherwise through using-skills
+  → pick the fewest skills whose descriptions match the request
+  → add a skill only for a separate decision or risk
+  → load the chosen skills before the work they cover
   → open a reference only if its cue matches the task
-  → do the work, then move to the next phase the request needs
+  → do the work, and match again when a cause, risk or scope changes
 ```
 
-- **Phases** run Plan → Design → Build → Verify → Ship → Maintain. Most requests need only one or two.
-- **Limit:** at most three skills per phase, the most specific first.
+- **Phases** run Define → Plan → Design → Build → Verify → Ship → Maintain. They organize these examples, and most requests need only one or two.
+- **No fixed limit:** the agent loads the fewest skills that cover the request, the most specific first.
 - **Order can change** when a skill calls for it. For example, tests come before refactoring untested code.
 - **No match:** the agent goes ahead without a skill and says so.
 
@@ -22,12 +24,29 @@ User request
 | Request | Skill | Why not its neighbor |
 |---|---|---|
 | "Where is password reset implemented?" | `codebase-onboarding` | Nothing is broken, so not `debugging`. |
+| "Explain this project." | `explain-this` | The user wants to understand it, not get ready to change it, so not `codebase-onboarding`. |
+| "How does file upload work here?" | `explain-this` | The user wants to understand it, not build or assess it, so not `security-hardening`. |
+| "How does authentication work here?" | `explain-this` | A security topic alone doesn't ask for an assessment, so not `security-hardening`. |
+| "Is our authentication secure?" | `security-hardening` | It asks for a judgment, so not `explain-this`. |
+| "Where is authentication implemented?" | `codebase-onboarding` | It asks for a location, so not `explain-this` or `debugging`. |
+| "Login suddenly stopped working." | `debugging` | The cause is unknown but the outcome is clear, so not `requirements-clarification`. |
+| "I want to help new volunteers settle in." | `problem-framing` | Nobody has said what is difficult for them, so not `brainstorming`. |
+| "Give me ideas to get volunteers to their first shift." | `brainstorming` | The difficulty is known and the user wants options, so not `problem-framing`. |
+| "It should remember me." | `requirements-clarification` | The capability is named but has two meanings, so not `problem-framing`. |
+| "Which of these five features belong in v1?" | `scope-definition` | It asks what to include, not how to divide it, so not `task-breakdown`. |
+| "Split the approved MVP into tickets." | `task-breakdown` | The scope is already agreed, so not `scope-definition`. |
+| "Is our file upload safe?" | `security-hardening` | Same topic, but it asks for a judgment, so not `explain-this`. |
+| "Help me set up this repo for my first change." | `codebase-onboarding` | A change is coming, so not `explain-this`. |
 | "Review this diff." | `code-review` | It asks for defects, not a verdict on completeness, so not `verification-before-completion`. |
+| "Review this pull request." | `code-review` | The pull request already exists and needs inspecting, so not `git-workflow`. |
+| "Create a pull request." | `git-workflow` | Nobody asked for a review, so not `code-review`. |
 | "Is this ready to ship?" | `verification-before-completion` | It asks for evidence against the requirements, so not `code-review`. |
 | "Add a timeout to this API call." | `error-handling` | The call isn't in a queue or worker, so not `background-jobs`. |
 | "Add a new table for coupons." | `database-schema-design` | No reference needed: safe migrations covers columns already in use. |
+| "Why is this query slow?" | `database-schema-design` | It's about one query, so not `performance-optimization`. |
+| "Add tests for this function." | `writing-tests` | The code already exists, and nobody asked for test-first work, so not `test-driven-development`. |
 | "Build this price calculator with TDD." | `test-driven-development` | The tests have to drive the code, not only cover it, so not `writing-tests`. |
-| "Prod is down!" | `incident-response` | Restoring service comes before finding the root cause with `debugging`. |
+| "Production login is down for everyone." | `incident-response` | Restoring service comes before finding the root cause with `debugging`. |
 | "Sync orders from a provider." | `external-api-integration` | It covers the whole sync, not the failure of one call, so not `error-handling`. |
 | "Can we cache account dashboards?" | `caching-strategy` | The cache is on the server, so not `frontend-state-management`. |
 | "Can we recover after losing the primary database?" | `disaster-recovery` | Nothing is down yet, so not `incident-response`. |
@@ -73,12 +92,26 @@ The user has already chosen the solution, so `performance-optimization` isn't ne
 
 The reference is opened here because the column is already in use.
 
+### Go from a broad problem to a plan
+> "I want to help our volunteers be more reliable."
+
+Each row is a separate turn. The agent loads only the skill for that turn, then matches again when the user replies.
+
+| Turn | The user says | Phase | Skill | What it contributes |
+|---|---|---|---|---|
+| 1 | The request above | Define | `problem-framing` | Asks what goes wrong today, and waits |
+| 2 | "They forget shifts they signed up for weeks ago. What could we do?" | Define | `brainstorming` | Compares different approaches, and leaves the choice open |
+| 3 | "Reminders. I also listed calendar sync, swaps and badges. What belongs in v1?" | Define | `scope-definition` | Recommends a first release, and says what is deferred and why |
+| 4 | "Agreed. Break that into tickets." | Plan | `task-breakdown` | Splits the agreed scope without changing it |
+
+The answers choose the path. If the reply in turn 2 were "They need to be able to swap shifts, but we can't agree whether a manager must approve", the next skill would be `requirements-clarification`. If the user stopped after turn 2, the ideas would be the finished result.
+
 ### Build a feature from a vague request
 > "Let users share files with people outside their team."
 
 | Step | Phase | Skill | What it contributes |
 |---|---|---|---|
-| 1 | Plan | `requirements-clarification` | Settles who can share, for how long, and the acceptance criteria |
+| 1 | Define | `requirements-clarification` | Settles who can share, for how long, and the acceptance criteria |
 | 2 | Plan | `task-breakdown` | Splits the feature into tasks that can ship separately |
 | 3 | Design | `api-design`, `database-schema-design` | Defines the endpoints, and stores links with expiry and revocation |
 | 4 | Build | `security-hardening` | Checks access on every request and protects the links |
@@ -91,10 +124,54 @@ The reference is opened here because the column is already in use.
 
 | Step | Phase | Skill | What it contributes |
 |---|---|---|---|
-| 1 | Plan | `behavior-driven-development` | Agrees on examples of the policy, including the last allowed day |
+| 1 | Define | `behavior-driven-development` | Agrees on examples of the policy, including the last allowed day |
 | 2 | Build | `test-driven-development` | Drives the code behind each scenario from failing tests |
 
 The user named both methodologies. Without that, `requirements-clarification` and `writing-tests` would fit instead.
+
+### Replace a legacy system
+> "Replace our old billing system."
+
+| Step | Phase | Skill | What it contributes |
+|---|---|---|---|
+| 1 | Plan | `codebase-onboarding` | Maps the old system's structure and entry points |
+| 2 | Design | `legacy-modernization` | Finds who depends on it, picks the slices, and plans each cutover and way back |
+| 3 | Verify | `writing-tests`, with its test planning reference | Runs the same tests against the old and new versions |
+
+The whole system is being replaced, not restructured in place, so `refactoring` doesn't fit.
+
+### Ask for two outcomes at once
+> "Review this pull request, and explain how the retry logic in it works."
+
+| Outcome | Phase | Skill | What it contributes |
+|---|---|---|---|
+| Explanation | Plan | `explain-this` | Explains the retry logic |
+| Review | Verify | `code-review` | Finds defects in the change |
+
+Each outcome gets its own primary skill. Retries are only the topic of the explanation, so `error-handling` isn't needed.
+
+### Find a new risk partway through
+> "The profile page shows the wrong name. Fix it."
+
+| Step | Phase | Skill | What it contributes |
+|---|---|---|---|
+| 1 | Verify | `debugging` | Finds the cause: a shared cache key that leaves out the user |
+| 2 | Design | `caching-strategy` | Scopes the key, and deals with entries that are already wrong |
+| 3 | Verify | `writing-tests` | Adds a test with two users that fails without the fix |
+
+The request never mentions a cache. The agent matches again once the cause is known, and loads `caching-strategy` before changing the key.
+
+### Need several skills in one phase
+> "Let customers upload an ID photo, and have a worker send it to our verification provider."
+
+The Build phase needs four skills. Each one is loaded before the part of the work it covers:
+
+| Part | Phase | Skills | What they contribute |
+|---|---|---|---|
+| Upload and store the photo | Build | `security-hardening`, `data-privacy` | Checks the file and who can read it, and sets how long it's kept |
+| Send it to the provider | Build | `background-jobs`, `external-api-integration`, `data-privacy` | Handles duplicate jobs and the provider's limits, and shares only the data needed |
+
+`data-privacy` applies to both parts, because both handle the photo. The request mentions neither security nor privacy, so the agent has to recognize those risks itself.
 
 ### Clean up untested code
 > "This function is 400 lines with no tests. Clean it up."

@@ -1,6 +1,6 @@
 ---
 name: security-hardening
-description: "Finds and fixes common security vulnerabilities (OWASP Top 10) in application code and configuration. Use when handling user input, authentication, sessions, authorization, file uploads, or secrets, when a framework upgrade affects sign-in, or when the user asks for a security review or mentions OWASP, CVEs, or pentest findings."
+description: "Finds and fixes exploitable weaknesses, such as the OWASP Top 10, in application code and configuration. Use when building or changing code that handles user input, authentication, sessions, authorization, file uploads, or secrets, when a framework upgrade affects sign-in, when fixing a reported vulnerability or pentest finding, or when the user asks for a security review, 'is this secure?', or 'can this be hacked?'."
 ---
 
 # Security Hardening
@@ -30,7 +30,7 @@ Check every area the code touches, on every path that reaches it, including jobs
 
 - Prove each fix by sending the attack and confirming it is refused, such as another user's record ID. Keep it as a test. Only attack systems you're authorized to test.
 - In a security review, rank findings by what an attacker gains. Give each one a `file:line`, who can exploit it and how, and a fix. Then list the areas that were clean and those you couldn't check, so silence isn't read as safe.
-- For session changes, framework or auth upgrades, or reliance on a built-in protection, see [Sessions and framework defaults](references/sessions-and-framework-defaults.md).
+- For changes to sign-in or sessions, or a framework or auth library upgrade, see [Sessions and framework defaults](references/sessions-and-framework-defaults.md).
 
 Example in Python:
 

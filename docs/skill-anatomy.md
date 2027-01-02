@@ -22,7 +22,7 @@ skills/
 ```markdown
 ---
 name: <skill-name>
-description: "<Verb>s <what the skill provides, in third person>. Use when <trigger 1>, when <trigger 2>, or when the user asks for/mentions <phrases>."
+description: "<Verb>s <engineering outcome, in third person>. Use when <specific task>, when <observable situation or symptom>, or when the user asks for <natural-language phrases>."
 ---
 
 # <Skill Title>
@@ -56,7 +56,23 @@ Two fields are required: `name` and `description`.
 1. **What first, in the third person.** Start with what the skill does: "Reviews a diff…", "Designs relational schemas…". Don't write "Review…", "I review…" or "You can…".
 2. **Then when.** Follow with one or more clear "Use when…" trigger conditions. Every description has both parts.
 3. **Don't summarize the workflow.** Say what the skill provides, not how it does it. Write "Finds the root cause of bugs", not "by reproducing it, forming hypotheses, and verifying the fix". The method belongs to the body, or to the agent.
-4. **At most 1024 characters.**
+4. **At most 1024 characters.** Aim for 250–400.
+
+Every description must also meet these criteria:
+
+| Criterion | Requirement |
+|---|---|
+| Outcome | The first sentence states the specific engineering capability. |
+| Task triggers | Names concrete actions the skill supports. |
+| Situation triggers | Includes problems, symptoms or decisions the user would recognize. |
+| Natural language | Includes phrases a user would realistically say. |
+| Specificity | Can be told apart from the closest alternatives. Compare them side by side. |
+| Intent | Ties every topic word to the work being requested. |
+| Independence | Makes sense without `using-skills` or any other skill, and names neither. |
+| Accuracy | Promises only what the body covers. |
+| Portability | Uses agent-agnostic language and general engineering terms. |
+
+Leave out implementation steps, rules about which skill wins, and when to open a reference.
 
 **Why this matters:** agents find skills by reading descriptions. The description is put into the agent's system prompt, so it has to say both what the skill provides and when to use it. A workflow summary takes up that space without helping the agent choose. It can also lead the agent to follow the summary instead of loading the skill.
 
@@ -65,12 +81,15 @@ Two fields are required: `name` and `description`.
 - **Triggers:** cover all three of these:
   - situations, such as "when a test fails for no obvious reason"
   - tasks, such as "before merging changes to critical paths"
-  - words a user is likely to say, such as 'make it faster', OWASP or GitHub Actions
+  - words a user is likely to say, such as 'make it faster' or 'add retries'
 - **Quoting:**
-  - Put the whole value in double quotes so colons and other punctuation can't break the YAML.
+  - Put the whole value on one line, in double quotes, so colons and other punctuation can't break the YAML. `using-skills` lists descriptions by reading that single line.
   - Use single quotes inside the value, such as `'review'`. Never use double quotes inside.
 - **Avoid broad triggers** that match most tasks, such as "building a feature" or "committing code".
-- **Length:** ours run about 250–400 characters, well under the limit.
+- **Name the work, not only the topic.** "When handling file uploads" also matches someone asking how uploads work. Write "when building or changing file uploads".
+- **Never trigger on a technology or topic name alone.** "When the user mentions Terraform" also matches a question about it. Write "when writing or reviewing Terraform or similar definitions". A methodology is the exception, because naming it is how a user asks for it.
+- **Don't treat everyday wording as unclear.** It should help identify the work, not select `requirements-clarification` by itself.
+- **Keep boundaries in the descriptions.** There is no separate index, so the description is the only thing an agent sees when it chooses. When two skills get confused, sharpen both descriptions by naming the work each one is for, without naming the other skill.
 
 ## Body
 
@@ -96,6 +115,18 @@ Leave these out of the body:
 
 - **No `## Use when` section.** Triggers go in the `description` only. A copy in the body is read only after the skill has already loaded, so it does nothing.
 - **No `## Steps` section.** A skill states the outcome and the reason for it, and the agent works out the method itself. Rules that must not be missed go in the Techniques section.
+
+### Explicit rules
+
+An agent follows what a rule says, not what it implies. Write each rule so that two agents would act on it the same way.
+
+- **State the action.** Say what to do, not only what to watch for. "Treat a planned destroy as a stop sign" leaves the next step open. "Don't apply it, and get approval first" doesn't.
+- **Give the fallback.** Where a rule can be impossible to follow, say what to do then, such as when a bug can't be reproduced or a check can't be run. Usually that means reporting what is unverified.
+- **State the scope and exceptions.** Say which code, calls or changes a rule covers, and name the cases it must not touch.
+- **Put the rule in the Techniques or Patterns section.** Common Rationalizations and Red Flags support a rule and never hold the only copy of it.
+- **Don't let an example stand in for a rule.** State the rule first, and add an example only to illustrate it.
+- **Keep rules consistent.** Limits and conditions must match across the sections of a skill, and must not contradict another skill that covers the same decision.
+- **Cover what the description promises.** Every task named in the `description` needs guidance in the body.
 
 ### Optional references
 
@@ -155,10 +186,11 @@ operation takes in the deployed database version, and for how long.
 
 ### Exception: `using-skills`
 
-[`skills/using-skills/SKILL.md`](../skills/using-skills/SKILL.md) is the meta skill that sends agents to the other skills. It is the only skill that uses two different sections after Goal and Why, instead of the optional ones:
+[`skills/using-skills/SKILL.md`](../skills/using-skills/SKILL.md) is the meta skill that has an agent check each request against the skill descriptions: list them, match, load. It is for every agent, because one with native skill support can see the descriptions and still not load the skill that matches. It is the only skill that uses a different section after Goal and Why, instead of the optional ones:
 
-- `## How to route`: the rules for picking and loading a skill
-- `## Skill index`: one row for every other skill, with short cues for when to pick it
+- `## How to discover skills`: how to list, match, load and reassess, grouped into `###` subsections. It may name steps and include the listing commands.
+
+Don't add an index of skills or rules about particular skills to it. They would have to be kept in step by hand, and agents with native discovery may never see them. The one exception is the short `Question | Skill` table under Match, which picks a starting skill when a request is ambiguous or its intent is unclear. Keep it to those cases, and update it when a skill it names is renamed or its description changes. Sample requests belong in [`skill-flow.md`](skill-flow.md).
 
 No other skill may add sections beyond those listed in the body table.
 
@@ -166,20 +198,21 @@ No other skill may add sections beyond those listed in the body table.
 
 For what the phases are and why the bundle uses them, see [`lifecycle-phases.md`](lifecycle-phases.md).
 
-Every skill belongs to exactly one phase: the one where it is used most. The phase is recorded in the `using-skills` **Skill index** and the README, not in frontmatter.
+Every skill belongs to exactly one phase: the one where it is used most. The phase is recorded in the table below and in the README, not in frontmatter.
 
 | Phase | Covers | Skills |
 |---|---|---|
-| Plan | Deciding what to build and splitting it into work items | requirements-clarification, task-breakdown, codebase-onboarding, spec-driven-development, behavior-driven-development |
-| Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, caching-strategy, ui-design, domain-driven-design |
+| Define | Establishing the problem, the outcome wanted and how success will be recognized | problem-framing, brainstorming, requirements-clarification, scope-definition, spec-driven-development, behavior-driven-development |
+| Plan | Splitting agreed work into deliverable pieces and learning the code it affects | task-breakdown, codebase-onboarding, explain-this |
+| Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, caching-strategy, ui-design, domain-driven-design, legacy-modernization |
 | Build | Implementing the change | component-design, frontend-state-management, refactoring, containerization, security-hardening, accessibility, error-handling, concurrency-control, background-jobs, external-api-integration, configuration-management, internationalization, data-privacy, infrastructure-as-code, test-driven-development |
 | Verify | Showing the change works and finding defects | verification-before-completion, writing-tests, code-review, ai-code-cleanup, debugging, mistake-prevention |
 | Ship | Delivering the change to users | git-workflow, ci-cd-pipeline, release-management, documentation |
 | Maintain | Keeping the system healthy after release: monitoring, incidents, upkeep | observability, incident-response, disaster-recovery, dependency-management, performance-optimization |
 
-Phases are a guide, not gates. Agents go through them in order and skip any phase a request doesn't need. A bug fix can start at Verify.
+Phases are a guide, not gates. They organize the docs, and agents choose skills by description, not by phase. A bug fix can start at Verify.
 
-To place a new skill, ask in which phase it is used most. A skill can still load in other phases when its cues match.
+To place a new skill, ask in which phase it is used most. A skill can still load in other phases when its description matches.
 
 ### Methodology skills
 
@@ -199,14 +232,16 @@ They follow the same layout and phase rules as any other skill, with two additio
 ## Checklist
 
 - [ ] The folder is `skills/<kebab-name>/SKILL.md`, and `name` matches the folder name.
-- [ ] The `description` is quoted, has no double quotes inside, starts with what the skill does in the third person, includes a "Use when…" clause, doesn't summarize the workflow, and is at most 1024 characters.
+- [ ] The `description` is quoted, has no double quotes inside, starts with what the skill does in the third person, includes a "Use when…" clause, doesn't summarize the workflow, and is at most 1024 characters. It meets every criterion in [Description rules](#description-rules).
 - [ ] The body has `## Goal` and `## Why`. Any optional sections (`## <Topic> Techniques`/`Patterns`, `## Common Rationalizations`, `## Red Flags`) come in that order and only where they add real value. Any `###` subsections are in Techniques/Patterns, and only because neither bullets nor a table fit.
+- [ ] Every rule states an action, its scope, and a fallback where it can be impossible to follow. No rule appears only in Common Rationalizations or Red Flags, none contradicts another section or skill, and every task named in the `description` has guidance in the body.
 - [ ] Running `grep -c "^## " skills/<name>/SKILL.md` prints a number from `2` to `5`.
 - [ ] Any file in `references/` is linked from `SKILL.md` beside a cue that names its scenario, and the link works from the installed skill folder.
 - [ ] No reference needs another reference, a specific agent or a particular tool, and the safety rules still hold if every reference is skipped.
 - [ ] Where a decision depends on the stack, the skill says what to inspect or verify for that decision only, and to state what couldn't be verified. Any `## Stack-specific considerations` section is in a reference, not in `SKILL.md`.
-- [ ] The skill belongs to exactly one phase, and has a row in the `using-skills` **Skill index** and in the README table for that phase.
-- [ ] Running `scripts/check-skill-index.sh` prints `OK`.
+- [ ] The skill belongs to exactly one phase, and is listed under it in the [Lifecycle phases](#lifecycle-phases) table and in the README table.
+- [ ] The skill has at least one scenario in [`skill-testing.md`](skill-testing.md#scenarios).
+- [ ] The `description` is on one line: running `grep -L '^description: ".*"$' skills/*/SKILL.md` prints nothing.
 
 ## Example
 

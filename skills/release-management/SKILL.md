@@ -1,6 +1,6 @@
 ---
 name: release-management
-description: "Versions, tags, and announces releases so users know what changed and whether upgrading is safe. Use when cutting a release or tagging a version, when deciding if a change is breaking, when deprecating or removing a feature, or when the user mentions semver, version bumps, changelogs, release notes, or deprecations."
+description: "Versions, tags, and announces releases so users know what changed and whether upgrading is safe. Use when cutting a release or tagging a version, when choosing the next version number, when deciding if a change is breaking, when deprecating or removing a public feature, or when the user asks to 'bump the version', update the changelog, or write release notes."
 ---
 
 # Release Management
@@ -12,10 +12,11 @@ Ship each release with a version number that signals its risk, a changelog that 
 Users decide whether to upgrade from the version number and the notes. A breaking change hidden in a minor release breaks their builds and costs their trust, while missing notes force them to read the diff.
 
 ## Release Techniques
-- Follow semantic versioning: major for breaking changes, minor for new features, patch for fixes. When unsure if a change breaks someone, treat it as breaking.
+- Follow the project's versioning scheme, or semantic versioning if it has none: major for breaking changes, minor for new features, patch for fixes. When unsure if a change breaks someone, treat it as breaking.
 - Keep a changelog grouped by Added, Changed, Deprecated, Removed, Fixed and Security, written for users rather than copied from commit messages.
 - Deprecate before removing: warn in code and docs, name the replacement, and remove only in the next major version.
 - Tag every release in version control from the exact commit that was built and tested, and never move or reuse a tag.
+- Get the user's approval before pushing a release tag or publishing. Show the version, the changelog and what will be published, because a published release can't be fully taken back.
 
 ```markdown
 ### [2.0.0] - 2026-12-23

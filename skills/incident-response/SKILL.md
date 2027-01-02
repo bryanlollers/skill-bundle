@@ -14,7 +14,7 @@ During an outage every minute costs users and trust, and the urge to find the ro
 ## Incident Techniques
 | Rule | What to do and why |
 |---|---|
-| Mitigate before finding the root cause | Roll back, fail over, turn off the feature flag or shed load. Start with what changed recently. |
+| Mitigate before finding the root cause | Roll back, fail over, turn off the feature flag or shed load. Start with what changed recently. If nothing has been tried after 15 minutes of investigating, pick the safest mitigation available and do it. |
 | Check that the rollback is safe | Confirm quickly that the old version works with the current database schema, queued messages and configuration. If it doesn't, turn off the feature or fix forward. |
 | Stop damage before restoring speed | If data is being corrupted, leaked or charged wrongly, stop the writes or the feature, even if that means more downtime. |
 | Make one change at a time | Say what you expect, make it, and check the result. Get approval for anything destructive, such as deleting data or forcing a failover. |

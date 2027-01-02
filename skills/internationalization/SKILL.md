@@ -1,6 +1,6 @@
 ---
 name: internationalization
-description: "Prepares user interfaces and content for multiple languages, regions, and writing directions. Use when building UI text that will be translated, when formatting dates, numbers, or currencies, when adding a new language or locale, or when the user mentions i18n, l10n, translations, locales, or right-to-left support."
+description: "Prepares interfaces and content for multiple languages, regions, and writing directions. Use when adding a language or locale, when writing UI text that will be translated, when dates, numbers, currencies, or plurals come out wrong for a region, or when the user asks to 'translate the app', 'support right-to-left', or set up i18n."
 ---
 
 # Internationalization

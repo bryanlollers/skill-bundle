@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: "Creates clean, consistent, responsive visual interfaces with layout, typography, color, and spacing built on design tokens. Use when restyling a page or screen, when a UI looks cluttered, inconsistent, or breaks on mobile, or when the user mentions CSS, Tailwind, layout, responsive design, dark mode, design systems, or 'make it look better'."
+description: "Designs clean, consistent, responsive visual interfaces, covering layout, typography, color, and spacing. Use when styling or restyling a page or screen, when a UI looks cluttered, inconsistent, or breaks on mobile, when adding dark mode or design tokens, or when the user asks to 'make it look better', 'fix the layout', or 'make it responsive'."
 ---
 
 # UI Design
@@ -13,8 +13,8 @@ Users judge quality and trust within seconds of seeing an interface, and inconsi
 
 ## UI Design Techniques
 - Use design tokens for color, spacing, type and radius. Hardcoded values drift apart across screens.
-- Use a spacing scale (such as 4 or 8 px steps) and a small type scale, so layouts line up and hierarchy is clear.
-- Design mobile first, and let layouts flow with flexbox, grid and relative units instead of fixed widths.
+- Use a spacing scale (such as 4 or 8 px steps) and a small type scale, so layouts line up and hierarchy is clear. Fix spacing, alignment and hierarchy before adding effects such as shadows or gradients.
+- Design mobile first, and let layouts flow with flexbox, grid and relative units instead of fixed widths. Check the rendered result at phone and desktop widths, or say that you couldn't.
 - Check text contrast (at least 4.5:1 for body text) and a visible focus style in both light and dark themes.
 - Use the project's existing tokens, theme and styling approach before adding any. A second system drifts from the first.
 

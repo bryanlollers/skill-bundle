@@ -1,6 +1,6 @@
 ---
 name: codebase-onboarding
-description: "Builds a working understanding of an unfamiliar codebase before changing it: its structure, conventions, entry points, and how to build and test it. Use when starting work in a new or unfamiliar repository, when asked where something is implemented or how parts fit together, or when the user says 'explain this codebase' or 'get familiar with the project'."
+description: "Builds a working understanding of an unfamiliar codebase before changing it: its structure, conventions, entry points, and how to build and test it. Use when starting work in a new or unfamiliar repository, when asked where something is implemented, when setting up a repository or learning its conventions for a first change, or when the user says 'get familiar with the project'."
 ---
 
 # Codebase Onboarding
@@ -13,8 +13,8 @@ Changes made without understanding the codebase duplicate existing helpers, brea
 
 ## Onboarding Techniques
 - Read the README, contributing guide and any agent instruction files first. They state the rules reviewers will enforce.
-- Find how the project builds, tests and lints (package manifest, Makefile, CI config), and run the tests before changing anything, so you know the baseline.
-- Trace one real request or command from its entry point to the data layer to learn the architecture.
+- Set the project up with its documented steps, and report any that fail or are missing. Find how it builds, tests and lints (package manifest, Makefile, CI config), and run the tests before changing anything, so you know the baseline. If tests already fail, record which ones and don't fix them unasked. If they can't run, say why and what stays unverified.
+- Trace one real request or command from its entry point to the data layer to learn the architecture. Back every claim about how or where something works with a file and line.
 - Search for an existing implementation before writing a new helper, and copy the patterns of nearby code.
 - Use version history to see why confusing code exists before changing it.
 

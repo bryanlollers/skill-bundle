@@ -1,6 +1,6 @@
 ---
 name: ci-cd-pipeline
-description: "Sets up and improves automated build, test, and deployment pipelines. Use when a project has no automated tests or deploys, when builds are slow, flaky, or differ between machines, or when the user mentions GitHub Actions, GitLab CI, Jenkins, deployments, or release automation."
+description: "Designs and improves automated build, test, and deployment pipelines. Use when setting up continuous integration or delivery, when pipeline jobs are slow, flaky, or inconsistent across environments, or when the user asks to 'automate deployments', 'run tests on every push', or 'fix the CI pipeline'."
 ---
 
 # CI/CD Pipeline
@@ -14,10 +14,11 @@ Manual builds and deploys are slow and error-prone. A reliable pipeline gives fa
 ## Pipeline Techniques
 | Rule | What to do and why |
 |---|---|
+| Check every change before it merges | Run the build, linter and tests on each pull request, and block the merge when one fails. |
 | Build the artifact once | Promote the same artifact through every environment. Rebuilding means production runs something that was never tested. |
 | Make builds repeatable | Pin tool and action versions, and cache dependencies by lockfile hash. |
-| Treat a flaky test as a failed build | Fix it or quarantine it with a ticket. Retrying until green hides real bugs. |
-| Keep every deploy reversible | Tag releases with a version and keep the previous artifact. Confirm what a rollback restores on this platform. |
+| Treat a flaky test as a failed build | Fix it, or move it out of the blocking suite with a ticket and an owner. Retrying until green hides real bugs. |
+| Keep every deploy reversible | Tag releases with a version, keep the previous artifact, and make deploying it a single command. Confirm what a rollback restores on this platform. |
 | Roll out in stages | Use a canary or percentage rollout, with an automatic rollback on failing health checks. |
 | Limit who can read secrets | Keep them in the CI secret store, scoped to the jobs that need them. Never echo them. |
 | Keep secrets away from fork builds | Never pass secrets to them. Which triggers expose secrets differs by CI system, so check before adding one. |
@@ -47,6 +48,6 @@ jobs:
 
 ## Red Flags
 - A deploy job that rebuilds from source instead of using the tested artifact.
-- Automatic retries on test steps, or tests marked as allowed to fail.
+- Automatic retries on test steps, or tests allowed to fail with no ticket and owner.
 - Unpinned versions such as `@main` or `latest` for actions, images or tools.
 - No way to deploy the previous version with one command.

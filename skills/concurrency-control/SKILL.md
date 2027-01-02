@@ -1,6 +1,6 @@
 ---
 name: concurrency-control
-description: "Protects data and business rules when several requests, processes, or threads act on the same state at once. Use when users can compete for limited stock, seats, or balances, when code reads a value and then writes based on it, when choosing locks or isolation levels, or when the user mentions race conditions, double booking, overselling, lost updates, deadlocks, or optimistic locking."
+description: "Protects data and business rules when several requests, processes, or threads act on the same state at once. Use when users compete for limited stock, seats, or balances, when code reads a value and then writes based on it, when updates are lost or deadlock, when choosing locks or isolation levels, or when the user asks to 'fix this race condition', 'stop double booking', or prevent overselling."
 ---
 
 # Concurrency Control
@@ -16,7 +16,7 @@ Pick the protection that matches the rule:
 
 | Scenario | Recommended action |
 |---|---|
-| A change depends on one row's current value | Use a conditional update that repeats the check in its `WHERE` clause, or lock the row before reading it. |
+| A change depends on one row's current value | Use a conditional update that repeats the check in its `WHERE` clause, or lock the row before reading it. Check the affected row count, and treat 0 as a refusal. |
 | Only one record may exist | Add a unique constraint and handle the violation. |
 | The rule spans rows, such as a total or a limit | Lock a shared parent row, keep a guarded counter, or use serializable isolation for every writer. Updating separate rows doesn't conflict. |
 | A lock can expire while its holder is still working | Have the store reject writes from a stale holder, for example by checking a version that rises with each lock. |
@@ -25,9 +25,9 @@ These apply in every case:
 
 - State the rule that must hold, then find every path that writes to that state, including jobs and admin tools. One unprotected writer breaks it.
 - Make the check and the write one atomic step in the shared store. An in-process lock doesn't cover other instances.
-- A transaction alone doesn't prevent races. Check what the isolation level in use guarantees in the deployed database.
-- Where the database can abort a conflicting transaction, retry all of it, including its reads, with a limit.
+- A transaction alone doesn't prevent races. Check what the isolation level in use guarantees in the deployed database. Where it can abort a conflicting transaction, retry all of it, including its reads, with a limit.
 - Take locks in a consistent order, and don't make network calls while holding them.
+- Test with operations that really overlap, and confirm the test fails with the protection removed. If you can't run one against the real database engine, say the protection is unproven.
 
 Example in SQL, reserving a seat:
 

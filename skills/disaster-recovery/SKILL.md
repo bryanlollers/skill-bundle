@@ -1,6 +1,6 @@
 ---
 name: disaster-recovery
-description: "Plans and proves recovery from losing a database, region, account, or other critical system. Use when setting up or reviewing backups, when planning failover or a restore drill, when asking whether data could be recovered after deletion, corruption, or ransomware, or when the user mentions RPO, RTO, point-in-time recovery, business continuity, or 'what if we lose the database'."
+description: "Plans and proves recovery from losing a database, region, account, or other critical system. Use when setting up or reviewing backups, when planning failover or a restore drill, when setting limits for downtime and data loss (RTO and RPO), or when the user asks 'can we recover if we lose the database?' or whether data would survive deletion, corruption, or ransomware."
 ---
 
 # Disaster Recovery

@@ -1,6 +1,6 @@
 ---
 name: task-breakdown
-description: "Splits features and projects into small, independently shippable tasks with dependencies and rough estimates. Use when planning a feature, epic, or sprint, when a task feels too big to start or estimate, or when the user asks to break down work, create tickets, estimate effort, or write an implementation plan."
+description: "Splits agreed features and projects into small, independently shippable tasks with dependencies and rough estimates. Use when dividing a feature, epic, or sprint into work items, when a task feels too big to start or estimate, or when the user asks to 'break this down', create tickets, estimate effort, or write an implementation plan."
 ---
 
 # Task Breakdown
@@ -20,6 +20,6 @@ Big, vague tasks hide unknowns, resist estimation, and produce huge pull request
 
 ## Red Flags
 - Tasks named after layers or files instead of user-visible outcomes.
-- A task with no clear done condition, or one estimated at more than a few days.
+- A task with no clear done condition, or one estimated at more than about a day that wasn't split.
 - Dependencies between tasks that aren't written down.
 - The riskiest piece of work scheduled last.

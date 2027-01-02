@@ -1,6 +1,6 @@
 ---
 name: background-jobs
-description: "Builds background jobs, queue workers, and scheduled tasks that stay correct through duplicate delivery, crashes, and replays. Use when moving slow work out of a request, when writing or changing a worker, consumer, or cron job, when jobs run twice, get stuck, or disappear, or when the user mentions queues, dead-letter queues, Celery, Sidekiq, BullMQ, or SQS."
+description: "Builds background jobs, queue workers, and scheduled tasks that stay correct through duplicate delivery, crashes, and replays. Use when a request has to send an email or do other slow work, when writing or changing a worker, queue consumer, or cron job, when jobs run twice, get stuck, or disappear, or when the user asks to 'run this in the background', 'run this every night', or handle failed jobs."
 ---
 
 # Background Jobs
@@ -27,6 +27,7 @@ Assume every job can run twice, even at the same time, and that a worker can die
 | Check the retry limit when a job is claimed | Don't check it only when the job raises an error, because a killed worker never reaches the error handler. |
 | Add a growing delay between retries | Without backoff, a short outage uses up every attempt. |
 | Keep every failed job where someone will see it | Move permanent failures and exhausted jobs to a dead-letter queue or failed state that alerts someone, with enough context to replay them after a fix. If the queue has none, add one. Never delete or acknowledge one with only a log line. |
+| Test the failure paths | Run the same job twice, fail it between the side effect and the save, and exhaust two jobs in a row. |
 | Give each failed record its own ID | Store the job's ID as plain data, because a queue can reuse IDs and a clash would block the next failure. |
 
 Example in Python:

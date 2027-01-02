@@ -1,6 +1,6 @@
 ---
 name: ai-code-cleanup
-description: "Finds and removes the telltale patterns of AI-generated code, such as narrating comments, needless abstractions, defensive checks for impossible cases, and invented APIs, without changing behavior. Use when reviewing or tidying code written by an AI agent or assistant, before committing generated code, or when the user mentions 'AI slop', 'unslop', 'this looks AI-written', or 'clean up generated code'."
+description: "Removes the padding typical of AI-generated code, such as narrating comments, needless abstractions, and checks for impossible cases, without changing behavior, and flags invented APIs. Use when tidying code written by an AI agent or assistant, before committing generated code, or when the user says 'clean up this generated code', 'this looks AI-written', 'remove the AI slop', or 'unslop'."
 ---
 
 # AI Code Cleanup
@@ -12,11 +12,11 @@ Make generated code read like the rest of the codebase: no more code, comments o
 Generated code is often plausible but padded, and sometimes wrong in quiet ways. The padding hides the real logic from reviewers, and invented calls or swallowed errors pass a quick read and then fail in production.
 
 ## Cleanup Techniques
-- Check that every imported library, function and option exists in the project's installed versions. Invented APIs are the most dangerous kind of slop.
-- Delete comments that restate the code, comments that describe the edit ('Updated to…', 'Fixed:'), and docstrings longer than the function. Keep only comments that explain why.
-- Remove guards, try/catch blocks and fallbacks for cases that can't happen given the types or the callers. Keep real error handling.
-- Inline wrappers, interfaces, factories and config options that have a single use, and replace new helpers that duplicate existing ones.
-- Remove dead code, unused imports, placeholder TODOs and leftover debug output, and match the file's existing style and naming. Run the tests before and after, so the cleanup changes nothing users can see.
+- Clean only the code the user named, or the current uncommitted changes if they named none, and report slop elsewhere instead of editing it. Match the file's existing style and naming, and run the tests before and after to confirm behavior is unchanged.
+- Check that every imported library, function and option exists in the project's installed versions. Replacing an invented one changes behavior, so report it as a bug, and make the fix a separate change.
+- Delete comments that restate the code, comments that describe the edit ('Updated to…', 'Fixed:'), and docstrings longer than the function. Keep only comments that explain why. Also delete dead code, unused imports, placeholder TODOs and leftover debug output.
+- Remove guards, try/catch blocks and fallbacks for cases that can't happen given the types or the callers. Keep handling for anything that comes from outside the program, such as requests, files and network calls. Report a catch that logs an error and carries on, because fixing it changes behavior.
+- Inline wrappers, interfaces, factories and config options that have a single use, and replace new helpers that duplicate existing ones. Keep those that are part of a public API, required by a framework, or used to substitute a dependency in tests.
 
 ```python
 # Before
@@ -47,5 +47,5 @@ def get_total(items: list[Item]) -> float:
 ## Red Flags
 - Comments that narrate each line, or describe the change instead of the code.
 - A try/catch that logs the error and carries on.
-- An abstraction with exactly one implementation or one caller.
+- An abstraction with exactly one implementation or caller that no public API, framework or test needs.
 - A call to a function or option that isn't in the dependency's docs or source.

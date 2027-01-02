@@ -13,7 +13,7 @@ Undocumented code is costly to onboard onto and risky to change. Good docs cut r
 
 ## Documentation Techniques
 - Write for a named reader: a new contributor, an API consumer or an operator. Each needs different docs, so don't mix them on one page.
-- A README answers what this is, how to run it, how to test it and where to get help, with commands that work when pasted.
+- A README answers what this is, how to run it, how to test it and where to get help, with commands that work when pasted. Run each one, and tell the user which you couldn't run.
 - Docstrings explain why and the contract (inputs, outputs, errors, side effects), not what the next line does.
 - Record decisions that are costly to reverse in an ADR: context, decision, alternatives and consequences.
 - Update docs in the same change as the code. Docs updated later aren't updated.

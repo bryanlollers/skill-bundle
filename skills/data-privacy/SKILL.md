@@ -1,6 +1,6 @@
 ---
 name: data-privacy
-description: "Handles personal data so it is collected only when needed, protected, kept no longer than necessary, and deletable on request. Use when storing or processing personal information such as names, emails, addresses, health, or payment data, when adding analytics or logging that may capture it, or when the user mentions PII, GDPR, CCPA, HIPAA, consent, data retention, or deletion requests."
+description: "Handles personal data so it is collected only when needed, protected, kept no longer than necessary, and deletable on request. Use when collecting, storing, logging, or sharing personal information such as names, emails, addresses, health, or payment data, when adding analytics that may capture it, when handling consent, retention, export, or deletion, or when the user asks about meeting GDPR, CCPA, or HIPAA."
 ---
 
 # Data Privacy

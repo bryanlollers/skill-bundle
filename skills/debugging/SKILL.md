@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: "Finds and fixes the root cause of bugs, with a verified fix and a regression test. Use when something crashes, throws, hangs, or returns the wrong result, when a test fails for no obvious reason, or when the user says 'it doesn't work' or pastes a stack trace or error log."
+description: "Investigates unexplained failures and fixes their root cause, with a regression test. Use when something crashes, throws, hangs, stops working, or returns the wrong result and the cause is unknown, when a test fails for no obvious reason, or when the user says 'it doesn't work' or pastes a stack trace or error log."
 ---
 
 # Debugging
@@ -12,10 +12,10 @@ Find the root cause of a defect, not just a symptom, and fix it with a change th
 Guess-and-patch debugging hides bugs instead of fixing them and often adds new ones. A reproduce → hypothesize → test loop is faster in the end and leaves a regression test behind.
 
 ## Debugging Techniques
-- Reproduce the bug reliably before changing any code. A fix you can't reproduce is a guess.
+- Reproduce the bug reliably before changing any code. If you can't reproduce it, compare the failing environment's versions, configuration and data with yours, and add logging that would capture the trigger. Report the cause as unconfirmed, and don't claim a fix.
 - Test one hypothesis at a time, and change one thing per experiment.
-- Fix the cause, not the symptom. A try/catch or null check that silences the error isn't a fix.
-- Leave behind a regression test that fails without the fix.
+- Fix the cause, not the symptom. A try/catch or null check that silences the error isn't a fix. In a production outage, restore service first, then find the cause.
+- Leave behind a regression test, and prove it catches the bug. Run it against the unfixed code and see it fail for the reported reason, then see it pass with the fix. If the fix is already in, undo it temporarily or test a copy. Reproducing the bug another way doesn't prove the test works. If you can't run it, say so.
 - When a bug appeared between two known versions, bisect instead of reading every diff:
 
 ```bash

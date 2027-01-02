@@ -1,6 +1,6 @@
 ---
 name: system-design
-description: "Designs scalable, reliable system architectures with explicit trade-offs. Use when starting a new service, when an existing system hits scale, reliability, or cost limits, or when the user asks for an architecture, a design doc, or 'how would you build X'."
+description: "Designs system architectures that meet scale, reliability, and cost needs, with explicit trade-offs. Use when starting a new service, when deciding how to split a system or connect its parts, when the current architecture can't meet its load or availability needs, or when the user asks for an architecture, a design doc, or 'how would you build X?'."
 ---
 
 # System Design
@@ -12,11 +12,11 @@ Produce an architecture that meets functional and non-functional requirements, w
 Architecture decisions are the most expensive to reverse. Thinking through scale, failure modes, and data flow up front prevents costly rewrites and outages later.
 
 ## System Design Techniques
-- Write down the numbers first: requests per second, data size, latency target and availability target. Without them, every choice is a guess.
-- Name what happens when each dependency is slow or down. Set a timeout, a retry policy with backoff, and a fallback for every remote call.
+- Write down the numbers first: requests per second, data size, latency target and availability target. If nobody has them, propose estimates, mark them as unconfirmed, and say which choices depend on them.
+- Name what happens when each dependency is slow or down. Set a timeout for every remote call, and state what the caller does when it fails. Retry only transient failures of operations that are safe to repeat, with backoff and a limit.
 - Make message consumers idempotent. Queues deliver at least once, so the same event will arrive twice.
 - Pick the authentication and authorization model (sessions, OAuth/OIDC tokens, roles or attributes) as part of the design, not after the endpoints exist.
-- Record each major decision with the options rejected and why, so it can be revisited when the constraints change.
+- Choose the simplest design that meets the numbers, and split off a service only for a need you can name. Record each major decision with the options rejected and why, so it can be revisited when the constraints change.
 
 ## Common Rationalizations
 | Rationalization | Reality |

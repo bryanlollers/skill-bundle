@@ -4,10 +4,14 @@ Agent-agnostic skills that teach AI coding agents how to approach common softwar
 
 ## Install
 
-Copy the whole folders from `skills/`, including any `references/` inside them, to wherever your agent loads skills from.
+1. **Copy the skills.** Copy the whole folders from `skills/`, including any `references/` inside them, to wherever your agent loads skills from. For example, Claude Code reads skills from `.claude/skills/` in a project or from `~/.claude/skills/`. Check your agent's documentation for its skills folder.
+2. **Tell your agent to use them.** Add this line to the instruction or rules file your agent always loads, such as `AGENTS.md` or `CLAUDE.md`, with the path to your skills folder:
 
-- **Agents with native skill support** load a skill on their own when your request matches its `description`. For example, Claude Code reads skills from `.claude/skills/` in a project or from `~/.claude/skills/`. Check your agent's documentation for its skills folder.
-- **Agents without native skill support:** tell the agent, for example in its instruction or rules file, to read `using-skills/SKILL.md` first. That skill indexes every other skill and explains how to load one by reading its file.
+   ```text
+   Before any software task, read `<skills folder>/using-skills/SKILL.md` if you haven't already, and follow it.
+   ```
+
+Add the line even if your agent supports skills natively. An agent can see every skill's `description` and still not load the one that matches. The `using-skills` skill has it check the descriptions against each request and read the skills that fit before it starts work.
 
 ## Skills
 
@@ -15,18 +19,23 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 
 | Phase | Skill | Purpose |
 |---|---|---|
-| Meta | [using-skills](skills/using-skills/SKILL.md) | Sends agents to the right skill when it's unclear which one applies, or when the harness can't discover skills on its own |
-| Plan | [requirements-clarification](skills/requirements-clarification/SKILL.md) | Turn vague requests and plain-language ideas into acceptance criteria |
+| Meta | [using-skills](skills/using-skills/SKILL.md) | Finds and loads the skills that match each request, from their descriptions |
+| Define | [problem-framing](skills/problem-framing/SKILL.md) | Agree on who has the problem and what better looks like, before choosing a feature |
+| Define | [brainstorming](skills/brainstorming/SKILL.md) | Compare truly different ways to reach a goal |
+| Define | [requirements-clarification](skills/requirements-clarification/SKILL.md) | Settle what a feature should do and how to check it |
+| Define | [scope-definition](skills/scope-definition/SKILL.md) | Choose the smallest useful first release, and what can wait |
+| Define | [spec-driven-development](skills/spec-driven-development/SKILL.md) | Build from an agreed spec, and keep the two in step |
+| Define | [behavior-driven-development](skills/behavior-driven-development/SKILL.md) | Agree on examples in business language, and build from them |
 | Plan | [task-breakdown](skills/task-breakdown/SKILL.md) | Split work into small tasks that ship on their own, with estimates |
-| Plan | [codebase-onboarding](skills/codebase-onboarding/SKILL.md) | Understand an unfamiliar codebase before changing it |
-| Plan | [spec-driven-development](skills/spec-driven-development/SKILL.md) | Build from an agreed spec, and keep the two in step |
-| Plan | [behavior-driven-development](skills/behavior-driven-development/SKILL.md) | Agree on examples in business language, and build from them |
+| Plan | [codebase-onboarding](skills/codebase-onboarding/SKILL.md) | Set up and learn an unfamiliar codebase before changing it |
+| Plan | [explain-this](skills/explain-this/SKILL.md) | Explain how the project works, in plain or engineering terms |
 | Design | [system-design](skills/system-design/SKILL.md) | Scalable, reliable architectures with the trade-offs spelled out |
 | Design | [api-design](skills/api-design/SKILL.md) | Consistent REST and RPC APIs that can be versioned |
 | Design | [database-schema-design](skills/database-schema-design/SKILL.md) | Schemas, indexes and safe migrations |
 | Design | [caching-strategy](skills/caching-strategy/SKILL.md) | Caches that keep users' data separate, fresh enough and safe to miss |
 | Design | [ui-design](skills/ui-design/SKILL.md) | Consistent, responsive visuals built on design tokens |
 | Design | [domain-driven-design](skills/domain-driven-design/SKILL.md) | Shape code around the business's language, boundaries and rules |
+| Design | [legacy-modernization](skills/legacy-modernization/SKILL.md) | Replace a working system in stages, with a way back at each one |
 | Build | [component-design](skills/component-design/SKILL.md) | Reusable components with small APIs that handle every state |
 | Build | [frontend-state-management](skills/frontend-state-management/SKILL.md) | Where UI state should live, and how to keep rendering fast |
 | Build | [refactoring](skills/refactoring/SKILL.md) | Improve structure in small steps without changing behavior |
@@ -59,5 +68,7 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Maintain | [performance-optimization](skills/performance-optimization/SKILL.md) | Profile first, then fix what's actually slow |
 
 ## Contributing
+
+See [Evaluating the bundle](evals/README.md) for opt-in structural checks, routing and behavior cases, and comparisons across versions or models.
 
 Read [docs/skill-anatomy.md](docs/skill-anatomy.md) before you add or edit a skill. When you add a skill, also add a row for it to the skills table above under the appropriate phase.

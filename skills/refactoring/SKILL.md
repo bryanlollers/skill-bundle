@@ -12,9 +12,9 @@ Make code easier to read, change, and extend without changing what it does.
 Code that is hard to understand slows every future change and breeds bugs. Small, safe refactors pay down that debt step by step without risking a big-bang rewrite.
 
 ## Refactoring Techniques
-- Make sure tests cover the code first. Without tests, it's rewriting, not refactoring.
+- Make sure tests cover the code first. Where they don't, add characterization tests that record what it does now, bugs included, before changing it.
 - Never mix refactoring and behavior changes in the same commit.
-- Take small steps, and run the tests after each one.
+- Take small steps, and run the tests after each one. If they can't be run, make only changes a tool can do automatically, and report the result as unverified.
 - Use named refactorings (extract function, rename, inline, move) so each step is small and easy to review.
 
 ## Common Rationalizations

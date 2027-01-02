@@ -1,6 +1,6 @@
 ---
 name: external-api-integration
-description: "Builds integrations with third-party APIs that stay complete, authentic, and within limits. Use when syncing or importing data from a provider, when receiving webhooks, when a sync misses, duplicates, or loses records, or when the user mentions rate limits, quotas, 429s, pagination cursors, webhook signatures, or connecting to a service such as Stripe, Shopify, or Salesforce."
+description: "Builds integrations with third-party APIs that stay complete, authentic, and within limits. Use when syncing or importing data from a provider, when receiving or verifying webhooks, when a sync misses, duplicates, or loses records, when a provider's rate limits or pagination get in the way, or when the user asks to 'connect to' or 'sync with' an outside service."
 ---
 
 # External API Integration
@@ -26,6 +26,7 @@ Check the provider's documentation for the API version in use, because page orde
 | Don't trust event order | Fetch the current record or compare versions, so a late event can't overwrite newer data. |
 | Reconcile on a schedule | Webhooks get missed, and 'updated since' queries often leave out deletions. Compare with the provider and repair differences. Build this with the sync, not as a suggested follow-up, or deleted records stay forever. |
 | Bound every call | Set a timeout and limit retries. Repeat a write only with the provider's idempotency key, or after looking up whether the first one worked. |
+| Test the failures | Cover a second page, a crash between pages, a rate-limit response, two workers on one account, and a duplicate, late and forged event. |
 
 Example in Python:
 

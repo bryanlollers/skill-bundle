@@ -1,6 +1,6 @@
 ---
 name: error-handling
-description: "Designs how code detects, reports, retries, and recovers from failures, including timeouts and user-facing error messages. Use when calling networks, files, or other services, when adding try/catch or retry logic, when errors are swallowed or crash the app, or when the user mentions exceptions, retries, timeouts, or 'handle errors'."
+description: "Defines how code detects, reports, and recovers from expected failures. Use when designing retry or timeout behavior, when exceptions are swallowed or expected failures crash the application, or when the user asks to 'handle errors gracefully', 'add retries', or 'show a useful error message'."
 ---
 
 # Error Handling
@@ -12,7 +12,7 @@ Make every failure either recovered from safely or reported clearly, with enough
 Unhandled errors crash processes, and swallowed errors turn into corrupt data and bugs nobody can trace. Blind retries can make an outage worse by flooding a struggling dependency.
 
 ## Error Handling Techniques
-- Catch an error only where you can do something useful: recover, add context, or turn it into a clear response. Otherwise let it propagate.
+- Catch an error only where you can do something useful: recover, add context, or turn it into a clear response. Otherwise let it propagate. Catch the narrowest error type, around the smallest piece of code.
 - Set a timeout on every network call. A call with no timeout can hang a worker forever.
 - Retry only transient failures, and only for operations that are safe to repeat, with exponential backoff, jitter and a limit. Check what the client library already does: its default timeout and built-in retries vary, and stacked retries multiply.
 - Keep the original error when wrapping, and log it once at the boundary, not at every layer.

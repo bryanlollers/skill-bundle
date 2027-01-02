@@ -1,6 +1,6 @@
 ---
 name: accessibility
-description: "Makes interfaces usable by everyone, including keyboard, screen reader, and low-vision users, to WCAG 2.2 AA. Use when fixing contrast, focus, or labeling issues, or when the user mentions a11y, WCAG, ARIA, screen readers, keyboard navigation, or an accessibility audit."
+description: "Makes interfaces usable with a keyboard, screen reader, zoom, or reduced motion, to WCAG 2.2 AA. Use when building or fixing custom controls, when fixing contrast, focus, or labeling problems, when something can't be reached or operated by keyboard, or when the user asks for an accessibility (a11y) audit, to 'make this accessible', or to support screen readers."
 ---
 
 # Accessibility
@@ -13,7 +13,7 @@ Inaccessible interfaces lock out a large share of users and expose the product t
 
 ## Accessibility Patterns
 - Never remove the focus outline without providing a visible replacement.
-- Test with a keyboard alone and with a screen reader. Automated checkers catch only part of the problems.
+- Test with a keyboard alone and with a screen reader. Automated checkers catch only part of the problems. If you can't run one of these, report that check as not done and list what a person should test.
 - Check what the project's component library already handles, such as focus and keyboard behavior, by testing the rendered result. On native mobile or desktop, use the platform's accessibility API instead of HTML and ARIA.
 - Use native HTML elements (button, label, dialog) before adding ARIA. Wrong ARIA is worse than no ARIA:
 
@@ -24,6 +24,8 @@ Inaccessible interfaces lock out a large share of users and expose the product t
 <!-- Accessible by default: focusable, announced, works with Enter/Space -->
 <button type="button" onclick="save()">Save</button>
 ```
+
+- Give every input a visible label, and never convey information by color alone. Keep contrast at 4.5:1 or more for normal text, and 3:1 for large text and for the parts of controls needed to recognize them.
 
 ## Common Rationalizations
 | Rationalization | Reality |

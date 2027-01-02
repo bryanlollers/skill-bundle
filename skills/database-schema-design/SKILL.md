@@ -1,6 +1,6 @@
 ---
 name: database-schema-design
-description: "Designs relational schemas, indexes, and safe migrations that fit how the data is accessed. Use when adding new tables or entities, when queries are slow or data integrity problems appear, when writing or reviewing a database migration, or when correcting or deleting production data with a one-off script."
+description: "Designs relational schemas, indexes, and safe migrations, and improves the queries that use them. Use when adding or changing tables, when a database query is slow or data integrity breaks, when writing or reviewing a migration, when correcting or deleting production data, or when the user asks to 'optimize this query', 'add an index', or whether their database version supports a feature."
 ---
 
 # Database Schema Design
@@ -11,9 +11,11 @@ Create a schema that keeps data correct, supports the application's queries effi
 ## Why
 Schema mistakes spread to every layer and are painful to fix once there's production data. Good constraints and indexes prevent corrupt data and slow queries.
 
-## Safe Migration Patterns
+## Schema Design Patterns
 | Rule | What to do and why |
 |---|---|
+| Enforce rules in the schema | Give each table a primary key, and add foreign key, unique, not-null and check constraints from the start. Application checks alone let bad data in. Before adding one to existing data, find the rows that break it and ask how to correct them. |
+| Design for the real queries | Normalize first, and duplicate data only for a measured need. Index the columns the queries filter, join and sort on. For a slow query, read its plan before adding an index, since each index slows writes. |
 | Keep schema changes backward compatible | Expand, migrate the data, then contract. Old and new code must both run during a deploy. |
 | Never edit a migration that has run in a shared environment | Add a new one. |
 | Backfill in batches | Commit after each one, to avoid long locks on large tables. |

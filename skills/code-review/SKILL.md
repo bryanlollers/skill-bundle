@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Reviews diffs and files for correctness, readability, architecture, security, and performance, and reports ranked, actionable findings. Use when a pull request or local diff is ready for review, when the user asks to 'review' or 'look over' code, or before merging changes to critical paths such as auth, payments, or data migrations."
+description: "Inspects diffs and files for defects, regressions, missing safeguards, and maintainability problems, and reports ranked, actionable findings. Use when a pull request or local diff is ready for review, when the user asks to 'review', 'look over', or 'check' code, or before merging changes to critical paths such as auth, payments, or data migrations."
 ---
 
 # Code Review

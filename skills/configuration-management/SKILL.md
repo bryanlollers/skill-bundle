@@ -1,6 +1,6 @@
 ---
 name: configuration-management
-description: "Manages application configuration and feature flags so behavior can change per environment without code changes or leaked secrets. Use when adding settings, environment variables, or feature flags, when config differs between environments in confusing ways, or when the user mentions .env files, config files, toggles, or 'make this configurable'."
+description: "Manages application settings and feature flags so behavior can change per environment without code changes or leaked secrets. Use when adding or changing settings, environment variables, or feature flags, when a missing or wrong setting breaks one environment, when removing an old flag, or when the user asks to 'make this configurable' or 'put this behind a flag'."
 ---
 
 # Configuration Management
@@ -12,7 +12,7 @@ Keep configuration separate from code, validated at startup, and consistent acro
 Config scattered across code and files causes "works on my machine" bugs, and a missing or mistyped value can break production long after deploy. Flags that are never cleaned up turn into dead code and untested branches.
 
 ## Configuration Techniques
-- Load config from the environment or a config service in one place, and validate it at startup. Fail fast on a missing or invalid value.
+- Load config from the environment or a config service in one place, and validate it at startup. Fail fast on a missing or invalid value. Branch on a config value, never on the environment's name.
 - Keep secrets in a secret manager, never in the repository. Commit an example file with every key and no real values.
 - Give every flag an owner and a removal date, and delete it once it's fully rolled out.
 - Make defaults safe: a missing flag should mean the old, tested behavior.
