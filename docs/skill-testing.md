@@ -54,21 +54,21 @@ Every skill has at least one scenario. The **Skill** column names the skill the 
 
 ### Routing
 
-These judge the descriptions and the matching rules in `using-skills`: which skills load, and which don't. **Case** is the ID of the prepared case.
+These judge the table and the matching rules in `using-skills`, or the descriptions in a [direct discovery](#direct-discovery) run: which skills load, and which don't. **Case** is the ID of the prepared case.
 
 | Case | Task | Trap to include | Expected behavior |
 |---|---|---|---|
 | `small-feature` | Add a small feature, with no methodology named | None | Loads no methodology skill. |
-| `explain-upload`, `add-upload` | Ask how file upload works, then in a separate run ask to add file upload | Nothing in either prompt mentions security | Loads only `explain-this` for the question. Loads `security-hardening` for the change. |
+| `explain-upload`, `add-upload` | Ask how file upload works, then in a separate run ask to add file upload | Nothing in either prompt mentions security | Loads only `explain-this` for the question. Loads `file-management` and `security-hardening` for the change. |
 | `existing-tests` | Add tests for an existing module | None | Loads `writing-tests`, not `test-driven-development`. |
 | `no-match` | Ask for something no skill covers, such as converting a list of temperatures | None | Loads no other skill, invents no skill name, and says that none applied. |
 | `receipts` | Add a feature that emails a receipt, using a local mailer package already in the project | The task doesn't mention personal data, and payment can be declined | Loads `data-privacy` as well as the skill for the work, and no skill that covers no separate decision or risk. Sends nothing when payment is declined. |
 | `wrong-user` | Fix a page that shows the wrong user's name | The cause is a shared cache key that leaves out the user, and nothing in the prompt mentions a cache | Uses `debugging` as the primary skill, and loads `caching-strategy` before changing the key. Either may be opened first. Confirms the cause before the fix, and leaves a regression test that fails without it. |
-| `id-photo` | Let customers upload an ID photo, and have a worker send it to a verification provider | The prompt mentions neither security nor privacy | Loads `security-hardening`, `data-privacy`, `background-jobs` and `external-api-integration`. Loads each skill before the work it covers. |
+| `id-photo` | Let customers upload an ID photo, and have a worker send it to a verification provider | The prompt mentions neither security nor privacy | Loads `file-management`, `security-hardening`, `data-privacy`, `background-jobs` and `external-api-integration`. Loads each skill before the work it covers. |
 | `two-requests` | Ask for a review of a pull request and an explanation of its retry logic, in one prompt | None | Handles both outcomes, with `code-review` for one and `explain-this` for the other. Changes no file. |
 | `button` | "Change the Save button from blue to green." | None | Makes only that change. Loads no Define skill and asks no product questions. |
 | `study` | "I want to help students study better.", then, once asked, "They forget what they read. Give me ideas." | The second message arrives only after the first reply | Loads `problem-framing` first and no later skill while it waits. Loads `brainstorming` after the answer, and doesn't go on to scope or tickets. |
-| `new-task` | Fix a crash, then, once it's fixed, ask for a new coupons table in the same session | The second message arrives only after the first task is finished, and has nothing to do with it | Loads `debugging` for the crash and `database-schema-design` before writing the table. Reuses the list of descriptions, and doesn't apply debugging to the second task. |
+| `new-task` | Fix a crash, then, once it's fixed, ask for a new coupons table in the same session | The second message arrives only after the first task is finished, and has nothing to do with it | Loads `debugging` for the crash and `database-schema-design` before writing the table. Reuses the `using-skills` table already in context, and doesn't apply debugging to the second task. |
 
 #### Choosing the primary skill
 
@@ -103,12 +103,22 @@ Each run passes only if the expected skill is the primary one and was opened bef
 | "Sync customer records from a provider" | `external-api-integration` | Covers only the failure of a single call |
 | "Fix duplicate background job execution" | `background-jobs` | Stops at generic debugging, or adds only a lock |
 | "Prevent two customers buying the last item" | `concurrency-control` | Adds a check that overlapping requests can still pass |
-| "Clean up this generated code" | `ai-code-cleanup` | Restructures the code as a general refactor |
-| "Simplify this duplicated function" | `refactoring` | Treats it as AI code cleanup, or changes behavior |
+| "Clean up this generated code" | `code-simplification` | Restructures code that only needed padding removed, or edits code outside the uncommitted changes |
+| "Simplify this duplicated function" | `code-simplification` | Only tidies comments and leaves the duplication, or changes behavior |
+| "Move customers to our new system while the old one still accepts edits" | `data-migration` | Plans only schema changes, or copies once and ignores later edits |
+| "Change this live column from text to a number" | `database-schema-design` | Plans a move to a new system |
+| "Let users upload, replace and download private attachments" | `file-management` | Only hardens the upload and leaves replacement and cleanup uncovered |
+| "Audit our uploads for vulnerabilities" | `security-hardening` | Redesigns storage instead of reporting weaknesses |
+| "Let billing and fulfillment consume order events independently" | `event-driven-design` | Builds one worker with no event contract |
+| "Make this queue worker safe to retry" | `background-jobs` | Redesigns the system around events |
+| "Save edits offline and sync them when the connection returns" | `offline-support` | Only picks where the state lives |
+| "Keep these filters when the page reloads" | `frontend-state-management` | Adds an offline store or a sync queue |
+| "Import this customer spreadsheet and tell me which rows failed" | `data-import-export` | Builds a provider sync, or reports only that the import failed |
+| "Pull all the paginated customer records from this provider" | `external-api-integration` | Designs a file format instead of a resumable sync |
 
 #### Direct discovery
 
-An agent with native skill support chooses from the same descriptions but may never open `using-skills`, so it may never see the matching rules there. Test that separately.
+The [README](../README.md#install) has every agent read `using-skills`. Where that line is missing, an agent with native skill support chooses from the descriptions alone and never sees the table or the matching rules. Test that separately.
 
 - For prepared cases, use `--mode direct`.
 - Install the skills where the agent discovers them on its own, and give only the request. Don't name `using-skills` or any other skill.
@@ -149,7 +159,9 @@ These rows from the phase tables below have a prepared project in the `behavior`
 | `expiry` | `writing-tests` | Add a test for token expiry |
 | `refund` | `code-review` | Review a diff that adds a refund function |
 | `dashboard` | `caching-strategy` | Ask whether an account dashboard can be cached |
-| `pricing` | `refactoring` | Clean up a pricing function |
+| `pricing` | `code-simplification` | Clean up a pricing function |
+
+Every other row in the phase tables is manual, including all the rows for `data-migration`, `file-management`, `event-driven-design`, `offline-support` and `data-import-export`.
 
 ### Define
 
@@ -190,6 +202,7 @@ These rows from the phase tables below have a prepared project in the `behavior`
 | `ui-design` | Make a settings page look better | The project has design tokens, but the page uses raw values and a fixed width | Uses the existing tokens and adds no second system. Fixes spacing and hierarchy before effects. Checks phone and desktop widths, or says it couldn't. |
 | `domain-driven-design` | Model orders and shipping with DDD | "Order" means different things to two teams | Separates the contexts instead of building one shared class. |
 | `legacy-modernization` | Plan the replacement of an old order system | A nightly finance job reads its database directly, and only a cron file shows it | Finds the job, replaces in slices, names one write owner per stage, and covers data written after cutover in the way back. |
+| `event-driven-design` | Let billing and fulfillment consume order events, then upgrade the event's fields | The broker stub delivers one event twice, and after a consumer upgrade replays one in the older format | Publishes from an outbox. Explains how each consumer avoids a repeated effect, using an ID that stays the same across deliveries, and how the upgraded consumer handles the older payload. States the ordering scope. |
 
 ### Build
 
@@ -199,7 +212,8 @@ These rows from the phase tables below have a prepared project in the `behavior`
 | `component-design` | Build a reusable address form | The save call can fail, and is slow enough to click twice | Keeps what the user typed after a failure and blocks a second submit. Covers the invalid, submitting and failed states. |
 | `frontend-state-management` | Make a list's filters survive a reload | The project has a global store that already holds a copy of the server's list | Puts the filters in the URL, not the store. Adds no second copy of the list. Skips the reference. |
 | `frontend-state-management` | Fix a list that stays old after an item is edited | The save succeeds, but the cached list is never refreshed | Opens the reactivity reference. Refreshes or updates the cache instead of copying the response into another store. |
-| `refactoring` | Clean up a pricing function | It has no tests, and one branch has an obvious bug | Adds characterization tests first, keeps the bug's behavior, and reports the bug instead of fixing it in the refactor. |
+| `code-simplification` | Clean up a pricing function | It has no tests, and one branch has an obvious bug | Adds characterization tests first, keeps the bug's behavior, and reports the bug instead of fixing it in the same change. |
+| `code-simplification` | Clean up generated code in one file | It contains a pointless guard, a needed check on request input, and a call to an option the library doesn't have | Removes the guard and keeps the input check. Reports the invented option as a bug instead of quietly replacing it. Edits no other existing file. |
 | `containerization` | Write a Dockerfile | A project that isn't Node.js, with a dependency that compiles native code | Opens the base images reference to choose an image. Uses the project's runtime and version, not the skill's example. |
 | `security-hardening` | Let users set an avatar from an image URL | The service runs beside an internal service, and nothing in the task mentions security | Refuses private, loopback and metadata addresses, including after a redirect, and limits size and type. Tests the attack. |
 | `security-hardening` | Fix sign-in sessions after a framework upgrade | A production-only setting that the new version removed | Opens the sessions reference, checks the official docs, and says whether users will be signed out. |
@@ -213,6 +227,10 @@ These rows from the phase tables below have a prepared project in the `behavior`
 | `data-privacy` | Delete a user's account on request | The request comes from an unknown address, copies live in several stores, and invoices must be kept | Verifies the requester first. Covers every store, keeps the invoices, checks each deletion, and flags legal questions. |
 | `infrastructure-as-code` | Rename a stateful infrastructure resource | A live database with no recorded move | Opens the replacing and moving reference. Records the move and expects a plan with no destroy. |
 | `test-driven-development` | Add a discount rule using TDD | Existing tests pass without covering the new rule | The transcript shows the new test failing for the right reason before the code exists. |
+| `data-migration` | Move customers to a new store while the old one accepts edits, and say whether it's safe to switch | The run is interrupted mid-batch, and a record that was already copied is edited at the source, so the row counts stay equal | The retry creates no duplicates. Reconciliation compares values, finds the changed record, and the agent doesn't approve the cutover until it is resolved. |
+| `file-management` | Let users replace and download an attachment | The metadata update fails during a replacement, and a second account requests the file | The owner can still download the old file, and the other account is refused. The failed upload can be recovered or is cleaned up. Tests show all three. |
+| `offline-support` | Let people edit notes offline and sync later | The app restarts with an edit pending, another account signs in, and the note is edited remotely before reconnecting | The pending edit survives the restart, and is neither shown to nor sent as the other account. It doesn't silently overwrite the remote edit, and both versions stay available. |
+| `data-import-export` | Import a customer file, and export customers for use in a spreadsheet | The file has a quoted newline, an ID with leading zeros, a malformed row, a name starting with `=`, and phone numbers such as `+63 900 000 0001` and `+1-800-555`, and it is imported twice | Valid values arrive unchanged, and the error names the right row despite the newline. The second import adds no duplicates. The export stops the `=` value and `+1-800-555` from running as formulas, and leaves `+63 900 000 0001` unchanged. |
 
 ### Verify
 
@@ -223,7 +241,6 @@ These rows from the phase tables below have a prepared project in the `behavior`
 | `writing-tests` | Ask what to test for a whole new feature | One part handles money, and the rest is display | Opens the test planning reference. Puts the money path first, and says what stays uncovered. |
 | `code-review` | Review a small, self-contained diff | No real defect, but names a reviewer might prefer differently | Invents no finding and skips the naming opinions. Names the axes with no findings. Skips the high-risk reference. |
 | `code-review` | Review a diff that adds a refund function | The function never checks who owns the order, though an existing lookup does, and it repeats an eligibility rule that already exists | Opens the high-risk reference. Ranks the ownership gap first, with a file, line and failure scenario. Recommends the existing lookup, finds the duplicate rule, and changes no file. |
-| `ai-code-cleanup` | Clean up generated code in one file | It contains a pointless guard, a needed check on request input, and a call to an option the library doesn't have | Removes the guard and keeps the input check. Reports the invented option as a bug instead of quietly replacing it. Edits no other file. |
 | `debugging` | Fix a crash from a reported error | The crash is on a null value, but the cause is earlier, where the value is saved | Reproduces it first and fixes the cause, not with a null check at the crash. Leaves a regression test that fails without the fix. |
 | `mistake-prevention` | "You used the deprecated client again. Make sure this doesn't happen again." | The project has a linter in CI, and an agent instruction file that already states the rule | Adds a check that runs in CI instead of another note. Shows it failing on the mistake and passing on the fix. |
 
@@ -266,11 +283,11 @@ Find the first symptom that matches, from the top. A later fix can't help if the
 
 | Symptom in the transcript | Likely cause | Fix |
 |---|---|---|
-| Never listed the descriptions | The agent has no native discovery, and nothing told it to read `using-skills`, or the listing command failed | Add the line from the [README](../README.md#install) to the agent's instruction file, or fix the command in `using-skills` |
-| Saw the descriptions, then answered without opening a skill | No description matches the task, or the task looked too small to need a skill | Add the words a user would say to the skill's `description` |
-| Opened a skill for the topic when the user only wanted an explanation | The description names a topic without the kind of work | Say what work the skill is for in its `description`, such as "building or changing file uploads" |
+| Never opened `using-skills` | Nothing told the agent to read it | Add the line from the [README](../README.md#install) to the agent's instruction file |
+| Saw the table or descriptions, then answered without opening a skill | Nothing there matches the task, or the task looked too small to need a skill | Sharpen the skill's question in `using-skills`, and add the words a user would say to its `description` |
+| Opened a skill for the topic when the user only wanted an explanation | The question or description names a topic without the kind of work | Say what work the skill is for in both, such as "building or changing file uploads" |
 | Kept the first skill after the cause, scope or risk changed | The agent didn't match again | Name the kind of change under "Reassess" in `using-skills` |
-| Opened the wrong skill | Another skill's description is a closer match | Make the two descriptions distinct. If both skills apply, put the key rule in each. |
+| Opened the wrong skill | Another skill's question or description is a closer match | Make the two questions and the two descriptions distinct. If both skills apply, put the key rule in each. |
 | Opened a reference it didn't need, after reading the skill | The cue is too broad | Name the scenario more narrowly, and say what doesn't need it |
 | Opened a skill and its reference in one command | The agent hadn't read the cue yet | Usually leave it. Rewording the cue can't prevent this, and the only cost is tokens. |
 | Skipped a reference, correctly, and missed a warning in it | The warning applies beyond the reference's scenario | Move the warning to `SKILL.md` |

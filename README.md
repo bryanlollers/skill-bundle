@@ -11,7 +11,7 @@ Agent-agnostic skills that teach AI coding agents how to approach common softwar
    Before any software task, read `<skills folder>/using-skills/SKILL.md` if you haven't already, and follow it.
    ```
 
-Add the line even if your agent supports skills natively. An agent can see every skill's `description` and still not load the one that matches. The `using-skills` skill has it check the descriptions against each request and read the skills that fit before it starts work.
+Add the line even if your agent supports skills natively. An agent can see every skill's `description` and still not load the one that matches. The `using-skills` skill has it check each request against a table of questions and read the skills that fit before it starts work.
 
 ## Skills
 
@@ -19,7 +19,7 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 
 | Phase | Skill | Purpose |
 |---|---|---|
-| Meta | [using-skills](skills/using-skills/SKILL.md) | Finds and loads the skills that match each request, from their descriptions |
+| Meta | [using-skills](skills/using-skills/SKILL.md) | Finds and loads the skills that match each request, from a table of questions |
 | Define | [problem-framing](skills/problem-framing/SKILL.md) | Agree on who has the problem and what better looks like, before choosing a feature |
 | Define | [brainstorming](skills/brainstorming/SKILL.md) | Compare truly different ways to reach a goal |
 | Define | [requirements-clarification](skills/requirements-clarification/SKILL.md) | Settle what a feature should do and how to check it |
@@ -36,9 +36,10 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Design | [ui-design](skills/ui-design/SKILL.md) | Consistent, responsive visuals built on design tokens |
 | Design | [domain-driven-design](skills/domain-driven-design/SKILL.md) | Shape code around the business's language, boundaries and rules |
 | Design | [legacy-modernization](skills/legacy-modernization/SKILL.md) | Replace a working system in stages, with a way back at each one |
+| Design | [event-driven-design](skills/event-driven-design/SKILL.md) | Business events with clear contracts that consumers can process independently |
 | Build | [component-design](skills/component-design/SKILL.md) | Reusable components with small APIs that handle every state |
 | Build | [frontend-state-management](skills/frontend-state-management/SKILL.md) | Where UI state should live, and how to keep rendering fast |
-| Build | [refactoring](skills/refactoring/SKILL.md) | Improve structure in small steps without changing behavior |
+| Build | [code-simplification](skills/code-simplification/SKILL.md) | Make code simpler, and strip the padding from generated code, without changing behavior |
 | Build | [containerization](skills/containerization/SKILL.md) | Small, secure, reproducible container images |
 | Build | [security-hardening](skills/security-hardening/SKILL.md) | Fix OWASP Top 10 vulnerabilities and handle secrets safely |
 | Build | [accessibility](skills/accessibility/SKILL.md) | Usable with keyboard, screen reader and zoom, meeting WCAG 2.2 AA |
@@ -51,10 +52,13 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Build | [data-privacy](skills/data-privacy/SKILL.md) | Collect, protect, retain and delete personal data properly |
 | Build | [infrastructure-as-code](skills/infrastructure-as-code/SKILL.md) | Reviewed, repeatable cloud infrastructure |
 | Build | [test-driven-development](skills/test-driven-development/SKILL.md) | Let a failing test drive each new behavior |
+| Build | [data-migration](skills/data-migration/SKILL.md) | Move records to a new system, and prove they match before switching |
+| Build | [file-management](skills/file-management/SKILL.md) | Uploads and downloads that stay private and survive failed replacements |
+| Build | [offline-support](skills/offline-support/SKILL.md) | Keep edits made offline, and sync them without losing anyone's work |
+| Build | [data-import-export](skills/data-import-export/SKILL.md) | File imports and exports with row-level errors and safe retries |
 | Verify | [verification-before-completion](skills/verification-before-completion/SKILL.md) | Check finished work against its acceptance criteria, with evidence |
 | Verify | [writing-tests](skills/writing-tests/SKILL.md) | Fast, reliable tests that cover edge cases, and test plans based on risk |
 | Verify | [code-review](skills/code-review/SKILL.md) | Find bugs and security issues in a diff, ranked by severity with fixes |
-| Verify | [ai-code-cleanup](skills/ai-code-cleanup/SKILL.md) | Strip the padding and invented APIs from AI-generated code |
 | Verify | [debugging](skills/debugging/SKILL.md) | Reproduce a bug and fix its root cause |
 | Verify | [mistake-prevention](skills/mistake-prevention/SKILL.md) | Turn agent mistakes into checks so they don't repeat |
 | Ship | [git-workflow](skills/git-workflow/SKILL.md) | Branches, one change per commit, clear PRs |

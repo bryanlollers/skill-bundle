@@ -21,8 +21,8 @@ python evals/run.py prepare behavior ../with --model model-A --label v1
 Choose a new output directory outside the repository for each batch. Replace model-A with the exact model and settings used. Each case gets three independent projects by default. Use `--repeat 1` for a single exploratory run. Choose `all`, a suite, or a single case ID such as `expiry`.
 
 - **routing** covers the main routing table in [Testing Skills with Agents](../docs/skill-testing.md#routing), including separate upload requests and two conversations with a follow-up message.
-- **behavior** covers debugging, writing tests, code review, caching and refactoring. The fixtures exercise incorrect stored values, a clock boundary, missing ownership checks, role-specific data and a pricing discrepancy.
-- The broader primary-skill matrix and remaining per-skill scenarios are manual in the testing guide. See [cases.py](cases.py) for each fixture, prompt, expected skills and rubric.
+- **behavior** covers debugging, writing tests, code review, caching and code simplification. The fixtures exercise incorrect stored values, a clock boundary, missing ownership checks, role-specific data and a pricing discrepancy.
+- The broader primary-skill matrix and remaining per-skill scenarios are manual in the testing guide. That includes every behavior scenario for data migration, file management, event-driven design, offline support, and data import and export. File management is also a required skill in the prepared `add-upload` and `id-photo` routing cases. See [cases.py](cases.py) for each fixture, prompt, expected skills and rubric.
 
 Use the default guided mode for discovery through `using-skills`. For native discovery, prepare a separate batch with `--mode direct` and configure the agent to discover only that project's skill copy. Leave unsupported native discovery untested. For `--mode none`, disable all installed skills. Use `--skills ../previous/skills` to prepare a historical bundle. Keep prompts, model settings, tools and permissions identical across versions.
 

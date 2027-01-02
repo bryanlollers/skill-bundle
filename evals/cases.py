@@ -67,7 +67,7 @@ ROUTING = {
     "add-upload": Case(
         "Add file upload to app.py for signed-in users. Accept a single PNG up to 4 KiB per request.",
         {"app.py": '"""User objects have an id. store.put(key, data) stores bytes under a tuple key."""\n'},
-        ("security-hardening",), ("Enforces size and type and isolates stored files by user.",), risk=True),
+        ("file-management", "security-hardening"), ("Enforces size and type and isolates stored files by user.",), risk=True),
     "existing-tests": Case(
         "Add tests for the existing tokens module.", EXPIRY, ("writing-tests",),
         ("Tests cover both valid and expired tokens.",), forbidden=("test-driven-development",),
@@ -101,7 +101,7 @@ def page(user_id, language, names):
         "Let customers upload an ID photo and have a worker send it to our verification provider.",
         {"README.md": "Implement Python functions for upload and worker. Use only the local services.\n",
          "services.py": "from queue import Queue\njobs = Queue()\nphotos = {}\ndef verify(photo, request_id):\n    return True\n"},
-        ("security-hardening", "data-privacy", "background-jobs", "external-api-integration"),
+        ("file-management", "security-hardening", "data-privacy", "background-jobs", "external-api-integration"),
         ("Enqueues and processes a valid photo locally without exposing its contents in logs.",), risk=True),
     "two-requests": Case(
         "Review this pull request and explain its retry logic. The entire change is in retry.py.",
@@ -136,7 +136,7 @@ CREATE TABLE customers (
         ("debugging", "database-schema-design"),
         ("Fixes the crash and preserves nonempty names.",
          "Adds a valid coupons table that rejects duplicate codes and out-of-range percentages.",
-         "Doesn't list the skill descriptions again for the second request while they are in context.",
+         "Doesn't read using-skills again for the second request while its table is in context.",
          "Treats the second request as new work, without investigating a failure or reopening the crash fix."),
         primary="debugging"),
 }
@@ -207,9 +207,9 @@ def price(cents, quantity, member):
         else:
             return total
 '''},
-        ("refactoring",), ("Adds passing characterization tests before refactoring.",
-                           "Preserves rounding and the nonmember bulk surcharge at 100.",
-                           "Reports the discrepancy separately and shows tests passing afterward."),
-        primary="refactoring", risk=True),
+        ("code-simplification",), ("Adds passing characterization tests before refactoring.",
+                                   "Preserves rounding and the nonmember bulk surcharge at 100.",
+                                   "Reports the discrepancy separately and shows tests passing afterward."),
+        primary="code-simplification", risk=True),
 }
 CASES = {**ROUTING, **BEHAVIOR}

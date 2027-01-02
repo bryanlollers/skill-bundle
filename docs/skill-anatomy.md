@@ -83,13 +83,13 @@ Leave out implementation steps, rules about which skill wins, and when to open a
   - tasks, such as "before merging changes to critical paths"
   - words a user is likely to say, such as 'make it faster' or 'add retries'
 - **Quoting:**
-  - Put the whole value on one line, in double quotes, so colons and other punctuation can't break the YAML. `using-skills` lists descriptions by reading that single line.
+  - Put the whole value on one line, in double quotes, so colons and other punctuation can't break the YAML.
   - Use single quotes inside the value, such as `'review'`. Never use double quotes inside.
 - **Avoid broad triggers** that match most tasks, such as "building a feature" or "committing code".
 - **Name the work, not only the topic.** "When handling file uploads" also matches someone asking how uploads work. Write "when building or changing file uploads".
 - **Never trigger on a technology or topic name alone.** "When the user mentions Terraform" also matches a question about it. Write "when writing or reviewing Terraform or similar definitions". A methodology is the exception, because naming it is how a user asks for it.
 - **Don't treat everyday wording as unclear.** It should help identify the work, not select `requirements-clarification` by itself.
-- **Keep boundaries in the descriptions.** There is no separate index, so the description is the only thing an agent sees when it chooses. When two skills get confused, sharpen both descriptions by naming the work each one is for, without naming the other skill.
+- **Keep boundaries in the descriptions.** An agent that discovers skills natively may see only the description when it chooses. When two skills get confused, sharpen both descriptions by naming the work each one is for, without naming the other skill.
 
 ## Body
 
@@ -186,11 +186,11 @@ operation takes in the deployed database version, and for how long.
 
 ### Exception: `using-skills`
 
-[`skills/using-skills/SKILL.md`](../skills/using-skills/SKILL.md) is the meta skill that has an agent check each request against the skill descriptions: list them, match, load. It is for every agent, because one with native skill support can see the descriptions and still not load the skill that matches. It is the only skill that uses a different section after Goal and Why, instead of the optional ones:
+[`skills/using-skills/SKILL.md`](../skills/using-skills/SKILL.md) is the meta skill that has an agent check each request against a table of questions, then load the skills that match. Every agent is told to read it, with or without native discovery, because one with native skill support can see the descriptions and still not load the skill that matches. It is the only skill that uses a different section after Goal and Why, instead of the optional ones:
 
-- `## How to discover skills`: how to list, match, load and reassess, grouped into `###` subsections. It may name steps and include the listing commands.
+- `## How to discover skills`: how to list, match, load and reassess, grouped into `###` subsections. It may name steps.
 
-Don't add an index of skills or rules about particular skills to it. They would have to be kept in step by hand, and agents with native discovery may never see them. The one exception is the short `Question | Skill` table under Match, which picks a starting skill when a request is ambiguous or its intent is unclear. Keep it to those cases, and update it when a skill it names is renamed or its description changes. Sample requests belong in [`skill-flow.md`](skill-flow.md).
+The `Question | Skill` table under List is the index of the bundle, with one row for every other skill. Update it when a skill is added, renamed or removed, or when its description changes what the skill is for. Write each question so that a yes means the skill applies, naming the kind of work and not only the topic. Put questions about what the user wants before questions about a technical area. Don't add a second list, a command that lists descriptions, or rules about particular skills. Sample requests belong in [`skill-flow.md`](skill-flow.md).
 
 No other skill may add sections beyond those listed in the body table.
 
@@ -204,9 +204,9 @@ Every skill belongs to exactly one phase: the one where it is used most. The pha
 |---|---|---|
 | Define | Establishing the problem, the outcome wanted and how success will be recognized | problem-framing, brainstorming, requirements-clarification, scope-definition, spec-driven-development, behavior-driven-development |
 | Plan | Splitting agreed work into deliverable pieces and learning the code it affects | task-breakdown, codebase-onboarding, explain-this |
-| Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, caching-strategy, ui-design, domain-driven-design, legacy-modernization |
-| Build | Implementing the change | component-design, frontend-state-management, refactoring, containerization, security-hardening, accessibility, error-handling, concurrency-control, background-jobs, external-api-integration, configuration-management, internationalization, data-privacy, infrastructure-as-code, test-driven-development |
-| Verify | Showing the change works and finding defects | verification-before-completion, writing-tests, code-review, ai-code-cleanup, debugging, mistake-prevention |
+| Design | Shaping the solution before code: architecture, interfaces, data, visuals | system-design, api-design, database-schema-design, caching-strategy, ui-design, domain-driven-design, legacy-modernization, event-driven-design |
+| Build | Implementing the change | component-design, frontend-state-management, code-simplification, containerization, security-hardening, accessibility, error-handling, concurrency-control, background-jobs, external-api-integration, configuration-management, internationalization, data-privacy, infrastructure-as-code, test-driven-development, data-migration, file-management, offline-support, data-import-export |
+| Verify | Showing the change works and finding defects | verification-before-completion, writing-tests, code-review, debugging, mistake-prevention |
 | Ship | Delivering the change to users | git-workflow, ci-cd-pipeline, release-management, documentation |
 | Maintain | Keeping the system healthy after release: monitoring, incidents, upkeep | observability, incident-response, disaster-recovery, dependency-management, performance-optimization |
 
@@ -240,6 +240,7 @@ They follow the same layout and phase rules as any other skill, with two additio
 - [ ] No reference needs another reference, a specific agent or a particular tool, and the safety rules still hold if every reference is skipped.
 - [ ] Where a decision depends on the stack, the skill says what to inspect or verify for that decision only, and to state what couldn't be verified. Any `## Stack-specific considerations` section is in a reference, not in `SKILL.md`.
 - [ ] The skill belongs to exactly one phase, and is listed under it in the [Lifecycle phases](#lifecycle-phases) table and in the README table.
+- [ ] The skill has exactly one row in the `Question | Skill` table in [`using-skills`](../skills/using-skills/SKILL.md), and its question agrees with the `description`.
 - [ ] The skill has at least one scenario in [`skill-testing.md`](skill-testing.md#scenarios).
 - [ ] The `description` is on one line: running `grep -L '^description: ".*"$' skills/*/SKILL.md` prints nothing.
 

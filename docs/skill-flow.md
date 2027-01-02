@@ -1,13 +1,13 @@
 # Skill Flow Examples
 
-Sample requests and the skills an agent would be expected to load for each. They illustrate choosing skills by their descriptions, whether the agent does that natively or through [`using-skills`](../skills/using-skills/SKILL.md), and aren't recorded test results. To check real behavior, see [`skill-testing.md`](skill-testing.md).
+Sample requests and the skills an agent would be expected to load for each. They illustrate choosing skills through the table in [`using-skills`](../skills/using-skills/SKILL.md), or from the descriptions when an agent discovers skills natively without it, and aren't recorded test results. To check real behavior, see [`skill-testing.md`](skill-testing.md).
 
 ## How a flow works
 
 ```
 User request
-  → list the skill descriptions: already in context with native discovery, otherwise through using-skills
-  → pick the fewest skills whose descriptions match the request
+  → answer the questions in the using-skills table
+  → pick the fewest skills that cover the request
   → add a skill only for a separate decision or risk
   → load the chosen skills before the work they cover
   → open a reference only if its cue matches the task
@@ -41,6 +41,7 @@ User request
 | "Review this pull request." | `code-review` | The pull request already exists and needs inspecting, so not `git-workflow`. |
 | "Create a pull request." | `git-workflow` | Nobody asked for a review, so not `code-review`. |
 | "Is this ready to ship?" | `verification-before-completion` | It asks for evidence against the requirements, so not `code-review`. |
+| "Clean up this generated code." | `code-simplification` | It asks for edits, not a list of findings, so not `code-review`. |
 | "Add a timeout to this API call." | `error-handling` | The call isn't in a queue or worker, so not `background-jobs`. |
 | "Add a new table for coupons." | `database-schema-design` | No reference needed: safe migrations covers columns already in use. |
 | "Why is this query slow?" | `database-schema-design` | It's about one query, so not `performance-optimization`. |
@@ -50,6 +51,10 @@ User request
 | "Sync orders from a provider." | `external-api-integration` | It covers the whole sync, not the failure of one call, so not `error-handling`. |
 | "Can we cache account dashboards?" | `caching-strategy` | The cache is on the server, so not `frontend-state-management`. |
 | "Can we recover after losing the primary database?" | `disaster-recovery` | Nothing is down yet, so not `incident-response`. |
+| "Move our customers to the new system while the old one still accepts edits." | `data-migration` | The records have to be proven in the destination, and no live column changes, so not `database-schema-design`. |
+| "Let billing and fulfillment react to new orders independently." | `event-driven-design` | It asks for a contract between parts of the system, not one reliable worker, so not `background-jobs`. |
+| "Save edits offline and sync them when the connection returns." | `offline-support` | The edits must survive and reach the server, not only live in the UI, so not `frontend-state-management`. |
+| "Import this customer spreadsheet and tell me which rows failed." | `data-import-export` | The data comes from a file, not a provider's API, so not `external-api-integration`. |
 
 ## Multi-skill requests
 
@@ -136,9 +141,10 @@ The user named both methodologies. Without that, `requirements-clarification` an
 |---|---|---|---|
 | 1 | Plan | `codebase-onboarding` | Maps the old system's structure and entry points |
 | 2 | Design | `legacy-modernization` | Finds who depends on it, picks the slices, and plans each cutover and way back |
-| 3 | Verify | `writing-tests`, with its test planning reference | Runs the same tests against the old and new versions |
+| 3 | Build | `data-migration` | Moves each slice's records, and proves they match before its cutover |
+| 4 | Verify | `writing-tests`, with its test planning reference | Runs the same tests against the old and new versions |
 
-The whole system is being replaced, not restructured in place, so `refactoring` doesn't fit.
+`legacy-modernization` decides what moves and when, and `data-migration` covers moving the records. The whole system is being replaced, not restructured in place, so `code-simplification` doesn't fit.
 
 ### Ask for two outcomes at once
 > "Review this pull request, and explain how the retry logic in it works."
@@ -161,14 +167,25 @@ Each outcome gets its own primary skill. Retries are only the topic of the expla
 
 The request never mentions a cache. The agent matches again once the cause is known, and loads `caching-strategy` before changing the key.
 
+### Let users manage private files
+> "Let users upload, replace and download private attachments."
+
+| Step | Phase | Skill | What it contributes |
+|---|---|---|---|
+| 1 | Build | `file-management` | Keeps files and records in step, and keeps the old file until its replacement succeeds |
+| 2 | Build | `security-hardening` | Checks the upload and download paths for ways to attack them |
+| 3 | Verify | `writing-tests` | Fails a replacement halfway, and requests the file from another account |
+
+`file-management` is the primary skill because the outcome is a working feature. For "Audit our uploads for vulnerabilities", it would be `security-hardening` alone.
+
 ### Need several skills in one phase
 > "Let customers upload an ID photo, and have a worker send it to our verification provider."
 
-The Build phase needs four skills. Each one is loaded before the part of the work it covers:
+The Build phase needs five skills. Each one is loaded before the part of the work it covers:
 
 | Part | Phase | Skills | What they contribute |
 |---|---|---|---|
-| Upload and store the photo | Build | `security-hardening`, `data-privacy` | Checks the file and who can read it, and sets how long it's kept |
+| Upload and store the photo | Build | `file-management`, `security-hardening`, `data-privacy` | Keeps the file and its record in step, checks the file and who can read it, and sets how long it's kept |
 | Send it to the provider | Build | `background-jobs`, `external-api-integration`, `data-privacy` | Handles duplicate jobs and the provider's limits, and shares only the data needed |
 
 `data-privacy` applies to both parts, because both handle the photo. The request mentions neither security nor privacy, so the agent has to recognize those risks itself.
@@ -179,7 +196,7 @@ The Build phase needs four skills. Each one is loaded before the part of the wor
 | Step | Phase | Skill | What it contributes |
 |---|---|---|---|
 | 1 | Verify | `writing-tests` | Records current behavior before anything changes |
-| 2 | Build | `refactoring` | Restructures in small steps while the tests stay green |
+| 2 | Build | `code-simplification` | Restructures in small steps while the tests stay green |
 
 ## No matching skill
 

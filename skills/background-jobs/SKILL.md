@@ -12,23 +12,20 @@ Make every accepted job either take effect exactly once or end up somewhere visi
 Most queues can deliver a job more than once, and a worker can die at any line. Without a design for that, customers get charged twice, or work vanishes with no error for anyone to notice.
 
 ## Background Job Techniques
-Assume every job can run twice, even at the same time, and that a worker can die at any line. These rules apply to every background job.
+Assume every job can run twice, even at the same time, and that a worker can die at any line.
 
 | Rule | What to do and why |
 |---|---|
-| Move every slow step the request names | Don't move only the easy one. If one has to stay in the request, say so and why. |
-| Build a sweep for calls that stay in the request | It finds records where the call started but no result was saved, because a crash there leaves no job to retry. Build it as part of the change, not as a suggested follow-up. |
+| Move every slow step the request names | Don't move only the easy one. If one has to stay in the request, say so and why, and build a sweep as part of the change that finds records where the call started but no result was saved, because a crash there leaves no job to retry. |
 | Save the job in the same transaction as its data | This is an outbox. Enqueuing before commit can run a job for data that doesn't exist, and enqueuing after can lose it in a crash. If they can't share a transaction, run a sweep that finds missed work. |
-| Give the work a stable key | Derive it from the business operation, not from the attempt, and enforce it with a unique constraint or conditional write. Pass the same key to the provider on every attempt. |
-| Commit the record the key comes from before calling the provider | A rolled-back ID can be reused for a different customer. |
+| Give the work a stable key | Derive it from the business operation, not from the attempt, from a record that is already committed (a rolled-back ID can be reused for another customer). Enforce it with a unique constraint or conditional write, and pass the same key to the provider on every attempt. |
 | Check the key's age before every call | Find out how long the provider remembers keys, and save when the first attempt started. A short retry schedule doesn't cover worker downtime or a later replay. |
-| Never repeat a call blindly | If the provider has no keys, or the key may have expired, look up the earlier result first. If it can't be looked up, have the code send the job to manual review, because a repeat could be a second charge. |
-| Acknowledge only after the work is durably saved | Check the queue's defaults for when it acknowledges and when it redelivers an unfinished job. Keep that timeout longer than the job, or extend it while running. |
+| Never repeat a call blindly | If the provider has no keys, or the key may have expired, look up the earlier result first. If it can't be looked up, send the job to manual review, because a repeat could be a second charge. |
+| Acknowledge only after the work is durably saved | Check the queue's defaults for when it acknowledges and redelivers an unfinished job. Keep that timeout longer than the job, or extend it while running. |
 | Check the retry limit when a job is claimed | Don't check it only when the job raises an error, because a killed worker never reaches the error handler. |
 | Add a growing delay between retries | Without backoff, a short outage uses up every attempt. |
-| Keep every failed job where someone will see it | Move permanent failures and exhausted jobs to a dead-letter queue or failed state that alerts someone, with enough context to replay them after a fix. If the queue has none, add one. Never delete or acknowledge one with only a log line. |
+| Keep every failed job where someone will see it | Move permanent failures and exhausted jobs to a dead-letter queue or failed state that alerts someone, with enough context to replay them after a fix, and add one if the queue has none. Store the job's ID as plain data in its own record, since a queue can reuse IDs. Never delete or acknowledge a failure with only a log line. |
 | Test the failure paths | Run the same job twice, fail it between the side effect and the save, and exhaust two jobs in a row. |
-| Give each failed record its own ID | Store the job's ID as plain data, because a queue can reuse IDs and a clash would block the next failure. |
 
 Example in Python:
 
@@ -51,6 +48,5 @@ def charge_invoice(invoice_id):
 
 ## Red Flags
 - An idempotency key generated inside the job, so each attempt gets a new one, or built from a record that isn't committed yet.
-- A charge or other call left in the request with no sweep in the same change, or a job enqueued inside a transaction that may still roll back, unless the queue shares that transaction.
+- A charge or other call left in the request with no sweep, or a job enqueued inside a transaction that may still roll back, unless the queue shares that transaction.
 - No retry limit, retries that all wait the same time, exhausted jobs that are deleted, or a dead-letter queue that nobody is alerted about.
-- No test that runs the same job twice, fails it between the side effect and the save, or exhausts two jobs in a row.

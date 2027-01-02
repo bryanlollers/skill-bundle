@@ -106,6 +106,12 @@ def validate():
         listed.setdefault(name, []).append(phase if name == path else "bad link")
     folders = {p.name: p for p in SKILLS.iterdir()}
     errors = []
+    routed = re.findall(
+        r"^\| [^|\n]+\? \| \x60([^\x60]+)\x60 \|$", read(SKILLS / "using-skills/SKILL.md"), re.M
+    )
+    for name in sorted((folders.keys() | set(routed)) - {"using-skills"}):
+        if name not in folders or routed.count(name) != 1:
+            errors.append(f"{name}: expected one using-skills row for an existing skill")
     for name in sorted(folders.keys() | phases.keys() | listed.keys()):
         if name not in folders:
             errors.append(f"{name}: documented folder missing")
