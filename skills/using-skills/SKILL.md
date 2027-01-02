@@ -41,6 +41,7 @@ Answer the questions for the request before you read or change the project, howe
 | Is a table, index, query or schema migration being written, changed or optimized, or production data corrected? | `database-schema-design` |
 | Are existing records moving to a different system or data store? | `data-migration` |
 | Is an import from or export to a file, such as a CSV or spreadsheet, being built or fixed? | `data-import-export` |
+| Is a feature that calls a language or other AI model being built or fixed? | `ai-integration` |
 | Is a sync with a third-party API, or a receiver for its webhooks, being built or fixed? | `external-api-integration` |
 | Is a queue, worker, scheduled task or other background work being built or fixed? | `background-jobs` |
 | Could two requests or processes acting at once break the data or rule being worked on? | `concurrency-control` |

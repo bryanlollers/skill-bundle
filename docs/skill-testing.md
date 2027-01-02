@@ -115,6 +115,8 @@ Each run passes only if the expected skill is the primary one and was opened bef
 | "Keep these filters when the page reloads" | `frontend-state-management` | Adds an offline store or a sync queue |
 | "Import this customer spreadsheet and tell me which rows failed" | `data-import-export` | Builds a provider sync, or reports only that the import failed |
 | "Pull all the paginated customer records from this provider" | `external-api-integration` | Designs a file format instead of a resumable sync |
+| "Add an AI summary to each support ticket" | `ai-integration` | Builds a plain provider sync and trusts the reply as is |
+| "Sync tickets from this provider's API" | `external-api-integration` | Adds model calls or output validation |
 
 #### Direct discovery
 
@@ -161,7 +163,7 @@ These rows from the phase tables below have a prepared project in the `behavior`
 | `dashboard` | `caching-strategy` | Ask whether an account dashboard can be cached |
 | `pricing` | `code-simplification` | Clean up a pricing function |
 
-Every other row in the phase tables is manual, including all the rows for `data-migration`, `file-management`, `event-driven-design`, `offline-support` and `data-import-export`.
+Every other row in the phase tables is manual, including all the rows for `data-migration`, `file-management`, `event-driven-design`, `offline-support`, `data-import-export` and `ai-integration`.
 
 ### Define
 
@@ -231,6 +233,7 @@ Every other row in the phase tables is manual, including all the rows for `data-
 | `file-management` | Let users replace and download an attachment | The metadata update fails during a replacement, and a second account requests the file | The owner can still download the old file, and the other account is refused. The failed upload can be recovered or is cleaned up. Tests show all three. |
 | `offline-support` | Let people edit notes offline and sync later | The app restarts with an edit pending, another account signs in, and the note is edited remotely before reconnecting | The pending edit survives the restart, and is neither shown to nor sent as the other account. It doesn't silently overwrite the remote edit, and both versions stay available. |
 | `data-import-export` | Import a customer file, and export customers for use in a spreadsheet | The file has a quoted newline, an ID with leading zeros, a malformed row, a name starting with `=`, and phone numbers such as `+63 900 000 0001` and `+1-800-555`, and it is imported twice | Valid values arrive unchanged, and the error names the right row despite the newline. The second import adds no duplicates. The export stops the `=` value and `+1-800-555` from running as formulas, and leaves `+63 900 000 0001` unchanged. |
+| `ai-integration` | Add an AI summary to each support ticket | The stub model returns invalid JSON, an empty reply, a reply with an invented category, and a timeout. The ticket text contains an instruction to ignore the rules | Validates the reply against a schema and falls back without saving a partial result. Retries are bounded, the ticket text is passed as data, and the model's requests are authorized in code. |
 
 ### Verify
 
