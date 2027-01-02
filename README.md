@@ -56,6 +56,7 @@ For sample requests and the skills they lead to, see [docs/skill-flow.md](docs/s
 | Build | [file-management](skills/file-management/SKILL.md) | Uploads and downloads that stay private and survive failed replacements |
 | Build | [offline-support](skills/offline-support/SKILL.md) | Keep edits made offline, and sync them without losing anyone's work |
 | Build | [data-import-export](skills/data-import-export/SKILL.md) | File imports and exports with row-level errors and safe retries |
+| Build | [ai-integration](skills/ai-integration/SKILL.md) | Model calls with validated output, limits and a planned failure path |
 | Verify | [verification-before-completion](skills/verification-before-completion/SKILL.md) | Check finished work against its acceptance criteria, with evidence |
 | Verify | [writing-tests](skills/writing-tests/SKILL.md) | Fast, reliable tests that cover edge cases, and test plans based on risk |
 | Verify | [code-review](skills/code-review/SKILL.md) | Find bugs and security issues in a diff, ranked by severity with fixes |

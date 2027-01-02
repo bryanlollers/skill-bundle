@@ -55,6 +55,7 @@ User request
 | "Let billing and fulfillment react to new orders independently." | `event-driven-design` | It asks for a contract between parts of the system, not one reliable worker, so not `background-jobs`. |
 | "Save edits offline and sync them when the connection returns." | `offline-support` | The edits must survive and reach the server, not only live in the UI, so not `frontend-state-management`. |
 | "Import this customer spreadsheet and tell me which rows failed." | `data-import-export` | The data comes from a file, not a provider's API, so not `external-api-integration`. |
+| "Add an AI summary to each ticket." | `ai-integration` | The risk is unchecked model output, not a provider sync, so not `external-api-integration`. |
 
 ## Multi-skill requests
 
